@@ -13,6 +13,7 @@ from .conftest import call_tool, credential
 
 EXPECTED_TOOLS = {
     "slide_list_clients": set(),
+    "slide_get_client": {"client_id"},
     "slide_list_agents": set(),
     "slide_get_agent": {"agent_id"},
     "slide_list_devices": set(),
@@ -30,7 +31,7 @@ EXPECTED_TOOLS = {
 async def test_tools_list_snapshot(mcp):
     tools = await mcp.list_tools()
     assert {t.name for t in tools} == set(EXPECTED_TOOLS)
-    assert len(tools) == 12
+    assert len(tools) == 13
     for tool in tools:
         required = set(tool.inputSchema.get("required", []))
         assert required == EXPECTED_TOOLS[tool.name], tool.name
@@ -279,3 +280,30 @@ async def test_503_maps_to_upstream_error(mcp):
             result = await call_tool(mcp, "slide_list_clients")
     assert result["error"]["code"] == "upstream_error"
     assert result["error"]["retryable"] is True
+
+
+@pytest.mark.parametrize("mode", ["ok", "missing", "wrong", "renamed", "duplicate"])
+async def test_get_client_visibility(mcp, mode):
+    key = "c_0123456789ab"
+    row = {"client_id": key, "name": "Example", "comments": "omit"}
+    rows = {"missing": [], "duplicate": [row, row]}.get(mode, [row])
+    detail = {**row}
+    if mode == "wrong":
+        detail["client_id"] = "c_aaaaaaaaaaaa"
+    if mode == "renamed":
+        detail["name"] = "Other"
+    with respx.mock(base_url="https://api.slide.tech", assert_all_called=False) as rsx:
+        listing = rsx.get("/v1/client", params={"limit": "50", "offset": "20"}).respond(
+            200, json={"data": rows, "pagination": {}}
+        )
+        lookup = rsx.get("/v1/client/" + key).respond(200, json=detail)
+        with credential("mock"):
+            result = await call_tool(
+                mcp, "slide_get_client", {"client_id": key, "offset": 20}
+            )
+    assert listing.called
+    assert lookup.called == (mode not in {"missing", "duplicate"})
+    if mode == "ok":
+        assert result == {"client_id": key, "name": "Example"}
+    else:
+        assert result["error"]["code"] == "not_found"

@@ -93,11 +93,12 @@ any other fallback.
 
 ## Tools
 
-Read-only, 12 tools across 7 resource groups:
+Read-only, 13 tools across 7 resource groups:
 
 | Tool | What it does |
 |---|---|
 | `slide_list_clients` | List the MSP's end-customers/sites onboarded in Slide |
+| `slide_get_client` | [Client details](https://api.slide.tech/openapi.json) matched to a visible page by ID and name (checked 2026-12-21) |
 | `slide_list_agents` | List protected systems (agents), optionally scoped to one client |
 | `slide_get_agent` | Get one agent's detail, including backup-schedule state |
 | `slide_list_devices` | List Slide appliances (devices), optionally scoped to one client |

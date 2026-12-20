@@ -167,6 +167,9 @@ class SlideClient:
             "GET", "/v1/client", tool="slide_list_clients", params={"limit": limit, "offset": offset}
         )
 
+    async def get_client(self, client_id: str) -> dict[str, Any]:
+        return await self._request("GET", f"/v1/client/{client_id}", tool="slide_get_client")
+
     # -- Agents -----------------------------------------------------------------
     async def list_agents(self, *, client_id: str | None, limit: int, offset: int) -> dict[str, Any]:
         return await self._request(
