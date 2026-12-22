@@ -105,7 +105,7 @@ async def _health(_request: Request) -> JSONResponse:
     return JSONResponse({"status": "ok"})
 
 
-def create_mcp_server() -> FastMCP:
+def create_mcp_server(check_grant=None) -> FastMCP:
     mcp = FastMCP(
         name="slide-mcp",
         instructions=INSTRUCTIONS,
@@ -124,6 +124,10 @@ def create_mcp_server() -> FastMCP:
     snapshots.register(mcp, client_factory)
     alerts.register(mcp, client_factory)
     audit.register(mcp, client_factory)
+
+    from .tools import generated
+
+    generated.register(mcp, client_factory, check_grant=check_grant)
 
     return mcp
 

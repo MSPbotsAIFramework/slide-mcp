@@ -85,8 +85,35 @@ class SlideClient:
     async def aclose(self) -> None:
         await self._client.aclose()
 
+    async def request(
+        self,
+        method: str,
+        path: str,
+        *,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        **_unused: Any,
+    ) -> Any:
+        """Generic one-shot call for spec-generated tools (closes this per-request client afterwards)."""
+        if not path.startswith("/"):
+            raise SlideAPIError(400, ["invalid_path"], "Invalid path")
+        try:
+            return await self._request(
+                method, path, tool="slide_generated", params=params, json_body=json_body, headers=headers
+            )
+        finally:
+            await self.aclose()
+
     async def _request(
-        self, method: str, path: str, *, tool: str, params: dict[str, Any] | None = None
+        self,
+        method: str,
+        path: str,
+        *,
+        tool: str,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
     ) -> dict[str, Any]:
         params = {k: v for k, v in (params or {}).items() if v is not None}
         loop = asyncio.get_event_loop()
@@ -99,10 +126,14 @@ class SlideClient:
         while True:
             attempt += 1
             try:
-                resp = await self._client.request(method, path, params=params)
+                resp = await self._client.request(
+                    method, path, params=params,
+                    **({} if json_body is None else {"json": json_body}),
+                    **({} if not headers else {"headers": headers}),
+                )
             except (httpx.ConnectError, httpx.ConnectTimeout, httpx.ReadTimeout, httpx.TransportError) as exc:
                 last_exc = exc
-                if attempt > MAX_RETRIES or loop.time() >= deadline:
+                if method != "GET" or attempt > MAX_RETRIES or loop.time() >= deadline:
                     _log_call(
                         request_id=request_id,
                         tool=tool,
@@ -134,7 +165,12 @@ class SlideClient:
                     return {}
                 return resp.json()
 
-            if resp.status_code in (429, 500, 502, 503, 504) and attempt <= MAX_RETRIES and loop.time() < deadline:
+            if (
+                resp.status_code in (429, 500, 502, 503, 504)
+                and (method == "GET" or resp.status_code == 429)
+                and attempt <= MAX_RETRIES
+                and loop.time() < deadline
+            ):
                 retry_after = _parse_retry_after(resp.headers.get("Retry-After"))
                 delay = retry_after if retry_after is not None else min(2 ** (attempt - 1), 10.0)
                 remaining = deadline - loop.time()
