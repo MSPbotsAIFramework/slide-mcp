@@ -132,8 +132,8 @@ def create_mcp_server(check_grant=None) -> FastMCP:
     return mcp
 
 
-def create_app() -> Starlette:
-    mcp = create_mcp_server()
+def create_app(check_grant=None) -> Starlette:
+    mcp = create_mcp_server(check_grant=check_grant)
     mcp_asgi_app = mcp.streamable_http_app()
 
     app = Starlette(

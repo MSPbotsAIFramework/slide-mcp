@@ -8,8 +8,9 @@ import uvicorn
 
 from .config import settings
 from .server import create_app
+from .tools import explicit
 
-app = create_app()
+app = create_app(check_grant=explicit.opened)
 
 
 def main() -> None:
