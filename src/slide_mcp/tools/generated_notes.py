@@ -7,6 +7,8 @@ EMPTY_WRITE_UNKNOWN = True  # a 204 is reported as {"ok": true}; an empty 200/20
 DROP_FIELDS = ("url",)  # restore link address (the link itself is the credential)
 DROP_PATTERN = r"^(.*_)?(password|passphrase|psk|private_key|pair_code|secret)$"
 
+OVERWRITES = ("slide_agent_service_reset",)  # resets settings: custom values are lost
+
 EXCLUDED = {
     "slide_billing_invoice_pdf": "binary PDF; the MCP text channel cannot carry it (figures: slide_billing_invoices)",
     "slide_billing_credit_memo_pdf": "binary PDF; the MCP text channel cannot carry it (figures: slide_billing_credit_memos)",

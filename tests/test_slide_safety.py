@@ -11,7 +11,7 @@ from slide_mcp.tools.generated_ops import OPS
 
 BY = {o["name"]: o for o in OPS}
 APP = FastMCP("t")
-G.register(APP, lambda: SlideClient("tok", "https://api.slide.tech"), check_grant=lambda n: True)
+G.register(APP, lambda: SlideClient("tok", "https://api.slide.tech"), check_grant=lambda n: True, shape=__import__("slide_mcp.tools.generated_shape", fromlist=["shape"]).shape)
 
 
 @pytest.fixture(autouse=True)
@@ -237,3 +237,24 @@ async def test_truncated_list_says_how_to_continue(monkeypatch):
     _serve(monkeypatch, lambda r: httpx.Response(200, json={"data": rows, "pagination": {"total": 120}}, request=r))
     out = await _call("slide_clients", limit=120)
     assert "offset" in out.lower() or "next" in out.lower(), out[-400:]
+
+
+@pytest.mark.asyncio
+async def test_big_page_keeps_whole_rows_and_names_next_offset(monkeypatch):
+    rows = [{"id": str(i), "name": "n" * 1500} for i in range(50)]
+    _serve(monkeypatch, lambda r: httpx.Response(200, json={"data": rows, "pagination": {"total": 500, "next_offset": 50}}, request=r))
+    body = json.loads(await _call("slide_clients", limit=50, offset=100))
+    k = len(body["data"])
+    assert 0 < k < 50 and f"offset={100 + k}" in body["_truncated"]
+
+
+@pytest.mark.asyncio
+async def test_service_reset_is_destructive():
+    t = {t.name: t for t in await APP.list_tools()}["slide_agent_service_reset"]
+    assert t.annotations.destructiveHint is True
+
+
+def test_list_filters_from_spec_present():
+    names = {p["py"] for p in BY["slide_backups"]["params"]}
+    assert {"client_id", "status"} <= names
+    assert "hostname" in {p["py"] for p in BY["slide_devices"]["params"]}

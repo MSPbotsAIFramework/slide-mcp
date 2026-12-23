@@ -38,7 +38,7 @@ INSTRUCTIONS = (
     "slide_list_clients -> slide_list_agents(client_id=...) -> "
     "slide_list_backups(agent_id=...) / slide_get_snapshot(snapshot_id=...) to check a "
     "specific recovery point -> slide_list_alerts() for anything needing attention. "
-    "All tools are read-only; no backup/restore operations are started from here."
+    "The default tools are read-only. Further tools (including ones that change data, start restores or delete) are listed only when the caller asks for them explicitly."
 )
 
 
@@ -127,7 +127,9 @@ def create_mcp_server(check_grant=None) -> FastMCP:
 
     from .tools import generated
 
-    generated.register(mcp, client_factory, check_grant=check_grant)
+    from .tools.generated_shape import shape
+
+    generated.register(mcp, client_factory, check_grant=check_grant, shape=shape)
 
     return mcp
 
