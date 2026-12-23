@@ -30,6 +30,9 @@ EXPECTED_TOOLS = {
 
 async def test_tools_list_snapshot(mcp):
     tools = await mcp.list_tools()
+    from slide_mcp.tools.generated_ops import OPS
+
+    assert not ({t.name for t in tools} & {o["name"] for o in OPS}), "generated tools must be default-off"
     assert {t.name for t in tools} == set(EXPECTED_TOOLS)
     assert len(tools) == 13
     for tool in tools:
