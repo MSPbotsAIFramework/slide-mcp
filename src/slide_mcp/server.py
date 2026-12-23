@@ -38,7 +38,7 @@ INSTRUCTIONS = (
     "slide_list_clients -> slide_list_agents(client_id=...) -> "
     "slide_list_backups(agent_id=...) / slide_get_snapshot(snapshot_id=...) to check a "
     "specific recovery point -> slide_list_alerts() for anything needing attention. "
-    "All tools are read-only; no backup/restore operations are started from here."
+    "The default tools are read-only. Further tools (including ones that change data, start restores or delete) are listed only when the caller asks for them explicitly."
 )
 
 
@@ -105,7 +105,7 @@ async def _health(_request: Request) -> JSONResponse:
     return JSONResponse({"status": "ok"})
 
 
-def create_mcp_server() -> FastMCP:
+def create_mcp_server(check_grant=None) -> FastMCP:
     mcp = FastMCP(
         name="slide-mcp",
         instructions=INSTRUCTIONS,
@@ -125,11 +125,17 @@ def create_mcp_server() -> FastMCP:
     alerts.register(mcp, client_factory)
     audit.register(mcp, client_factory)
 
+    from .tools import generated
+
+    from .tools.generated_shape import shape
+
+    generated.register(mcp, client_factory, check_grant=check_grant, shape=shape)
+
     return mcp
 
 
-def create_app() -> Starlette:
-    mcp = create_mcp_server()
+def create_app(check_grant=None) -> Starlette:
+    mcp = create_mcp_server(check_grant=check_grant)
     mcp_asgi_app = mcp.streamable_http_app()
 
     app = Starlette(

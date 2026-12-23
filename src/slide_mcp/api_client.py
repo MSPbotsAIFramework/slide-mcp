@@ -85,9 +85,37 @@ class SlideClient:
     async def aclose(self) -> None:
         await self._client.aclose()
 
+    async def request(
+        self,
+        method: str,
+        path: str,
+        *,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        **_unused: Any,
+    ) -> Any:
+        """Generic one-shot call for spec-generated tools (closes this per-request client afterwards)."""
+        if not path.startswith("/"):
+            raise SlideAPIError(400, ["invalid_path"], "Invalid path")
+        try:
+            return await self._request(
+                method, path, tool="slide_generated", params=params, json_body=json_body, headers=headers, generic=True
+            )
+        finally:
+            await self.aclose()
+
     async def _request(
-        self, method: str, path: str, *, tool: str, params: dict[str, Any] | None = None
-    ) -> dict[str, Any]:
+        self,
+        method: str,
+        path: str,
+        *,
+        tool: str,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        generic: bool = False,
+    ) -> Any:
         params = {k: v for k, v in (params or {}).items() if v is not None}
         loop = asyncio.get_event_loop()
         started = loop.time()
@@ -99,10 +127,14 @@ class SlideClient:
         while True:
             attempt += 1
             try:
-                resp = await self._client.request(method, path, params=params)
+                resp = await self._client.request(
+                    method, path, params=params,
+                    **({} if json_body is None else {"json": json_body}),
+                    **({} if not headers else {"headers": headers}),
+                )
             except (httpx.ConnectError, httpx.ConnectTimeout, httpx.ReadTimeout, httpx.TransportError) as exc:
                 last_exc = exc
-                if attempt > MAX_RETRIES or loop.time() >= deadline:
+                if method != "GET" or attempt > MAX_RETRIES or loop.time() >= deadline:
                     _log_call(
                         request_id=request_id,
                         tool=tool,
@@ -118,6 +150,14 @@ class SlideClient:
                 await asyncio.sleep(min(2 ** (attempt - 1), max(0.0, deadline - loop.time())))
                 continue
 
+            if 300 <= resp.status_code < 400:  # redirects are never followed: a change sent once may or may not have run
+                _log_call(
+                    request_id=request_id, tool=tool, method=method, path=path, params=params,
+                    status_code=resp.status_code, attempts=attempt, duration_s=loop.time() - started,
+                    error_code="upstream_error",
+                )
+                raise SlideAPIError(resp.status_code, ["redirect"], f"Slide API answered with a redirect (HTTP {resp.status_code})")
+
             if resp.status_code < 400:
                 _log_call(
                     request_id=request_id,
@@ -130,11 +170,18 @@ class SlideClient:
                     duration_s=loop.time() - started,
                     error_code=None,
                 )
+                if generic:
+                    return _generic_body(method, resp)
                 if resp.status_code == 204 or not resp.content:
                     return {}
                 return resp.json()
 
-            if resp.status_code in (429, 500, 502, 503, 504) and attempt <= MAX_RETRIES and loop.time() < deadline:
+            if (
+                resp.status_code in (429, 500, 502, 503, 504)
+                and method == "GET"
+                and attempt <= MAX_RETRIES
+                and loop.time() < deadline
+            ):
                 retry_after = _parse_retry_after(resp.headers.get("Retry-After"))
                 delay = retry_after if retry_after is not None else min(2 ** (attempt - 1), 10.0)
                 remaining = deadline - loop.time()
@@ -251,6 +298,21 @@ class SlideClient:
         return await self._request(
             "GET", "/v1/audit", tool="slide_list_audit_logs", params={"limit": limit, "offset": offset}
         )
+
+
+def _generic_body(method: str, resp: httpx.Response) -> Any:
+    """Body of a successful answer for generated tools; a change whose answer is not understood has an unknown outcome."""
+    if resp.status_code == 204:
+        return {"ok": True, "http_status": 204}
+    if not resp.content:
+        return None
+    try:
+        return resp.json()
+    except ValueError:
+        if method == "GET":
+            return {"content_type": resp.headers.get("content-type"), "size_bytes": len(resp.content),
+                    "note": "The answer is not JSON and is not returned."}
+        raise SlideAPIError(resp.status_code, ["unparseable_response"], "Slide API answered with a body that is not JSON")
 
 
 def _parse_retry_after(value: str | None) -> float | None:
