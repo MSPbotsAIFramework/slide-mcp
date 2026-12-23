@@ -273,3 +273,11 @@ async def test_tool_without_offset_gets_no_offset_advice(monkeypatch):
     rows = [{"id": str(i), "name": "n" * 1500} for i in range(25)]
     _serve(monkeypatch, lambda r: httpx.Response(200, json={"data": rows, "pagination": {}}, request=r))
     assert "offset=" not in await _call("slide_search", q="a")
+
+
+@pytest.mark.asyncio
+async def test_cut_page_under_other_row_key_names_next_offset(monkeypatch):
+    rows = [{"id": str(i), "name": "n" * 1500} for i in range(50)]
+    _serve(monkeypatch, lambda r: httpx.Response(200, json={"backups": rows, "pagination": {"total": 500, "next_offset": 50}}, request=r))
+    out = await _call("slide_saas_backups", limit=50, offset=100)
+    assert "Continue with offset=1" in out and "next_offset" not in out
