@@ -81,8 +81,9 @@ def tools(result):
     return {t["name"]: t for t in result["tools"]}
 
 
-def _served(cls):
-    return [op["name"] for op in OPS if op["cls"] == cls]
+def _served(cls=None):
+    from slide_mcp.tools import generated as G
+    return [op["name"] for op in OPS if (cls is None or op["cls"] == cls) and op["name"] not in G.EXCLUDED]
 
 
 def _args(op):
@@ -103,7 +104,7 @@ def test_listed_only_with_the_header(rpc, before):
     opened = tools(rpc("tools/list", headers=OPEN))
     assert plain == before  # without the header: exactly the tools there were before, listed identically
     new = set(opened) - set(plain)
-    assert new == set(_served("read")) and new
+    assert new == set(_served()) and new  # all four classes, one gate
     assert all(opened[n]["_meta"][explicit.MARK] is True for n in new)
     assert {n: opened[n] for n in plain} == plain
     assert set(tools(rpc("tools/list"))) == set(plain)
@@ -123,15 +124,21 @@ def test_a_new_tool_runs_with_the_header(rpc):
     assert len(_vendor_requests(rpc)) == 1
 
 
-@pytest.mark.parametrize("cls", ["write", "high_risk", "restricted_read"])
-def test_the_header_does_not_open_writes_or_restricted_reads(rpc, cls):
+@pytest.mark.parametrize("cls", ["read", "write", "high_risk", "restricted_read"])
+def test_no_class_runs_or_is_listed_without_the_header(rpc, cls):
     names = _served(cls)
-    if not names:
-        pytest.skip(f"no {cls} operations in this vendor")
-    assert not set(names) & set(tools(rpc("tools/list", headers=OPEN)))
+    listed = tools(rpc("tools/list"))
     for name in names:
-        assert rpc("tools/call", {"name": name, "arguments": {"confirm": True}}, OPEN)["isError"]
+        assert name not in listed
+        res = rpc("tools/call", {"name": name, "arguments": {}})
+        assert res["isError"] and "Unknown tool" in res["content"][0]["text"]
     assert not rpc.sent
+
+
+@pytest.mark.parametrize("cls", ["write", "high_risk", "restricted_read"])
+def test_the_header_opens_every_class(rpc, cls):
+    listed = tools(rpc("tools/list", headers=OPEN))
+    assert set(_served(cls)) <= set(listed)
 
 
 def test_production_entry_passes_the_gate(monkeypatch):

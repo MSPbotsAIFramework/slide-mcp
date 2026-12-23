@@ -49,7 +49,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter results to after a specific creation timestamp (RFC3339 format)'},
+              'desc': 'Filter results to after a specific creation timestamp '
+                      '(RFC3339 format)'},
              {'py': 'created_before',
               'wire': 'created_before',
               'loc': 'query',
@@ -58,7 +59,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter results to before a specific creation timestamp (RFC3339 format)'}],
+              'desc': 'Filter results to before a specific creation timestamp '
+                      '(RFC3339 format)'}],
   'body': None,
   'oid': 'Accounts'},
  {'name': 'slide_account_by_id',
@@ -81,8 +83,9 @@ OPS = [{'name': 'slide_accounts',
   'method': 'PATCH',
   'path': '/v1/account/{account_id}',
   'cls': 'write',
-  'summary': 'Update account. Required permission: `account:write`. A request without `alert_emails` changes nothing and needs '
-             '`account:read` instead.',
+  'summary': 'Update account. Required permission: `account:write`. A request '
+             'without `alert_emails` changes nothing and needs `account:read` '
+             'instead.',
   'params': [{'py': 'account_id',
               'wire': 'account_id',
               'loc': 'path',
@@ -92,7 +95,10 @@ OPS = [{'name': 'slide_accounts',
               'enum': None,
               'csv': False,
               'desc': 'ID of an account'}],
-  'body': {'kind': 'json', 'req': True, 'desc': 'JSON object with fields: alert_emails (* = required)', 'ct': 'application/json'},
+  'body': {'kind': 'json',
+           'req': True,
+           'desc': 'JSON object with fields: alert_emails (* = required)',
+           'ct': 'application/json'},
   'oid': 'AccountUpdate'},
  {'name': 'slide_agents',
   'method': 'GET',
@@ -161,7 +167,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter agents to before a specific pairing timestamp (RFC3339 format)'},
+              'desc': 'Filter agents to before a specific pairing timestamp '
+                      '(RFC3339 format)'},
              {'py': 'paired_after',
               'wire': 'paired_after',
               'loc': 'query',
@@ -170,7 +177,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter agents to after a specific pairing timestamp (RFC3339 format)'},
+              'desc': 'Filter agents to after a specific pairing timestamp '
+                      '(RFC3339 format)'},
              {'py': 'agent_type',
               'wire': 'agent_type',
               'loc': 'query',
@@ -185,12 +193,14 @@ OPS = [{'name': 'slide_accounts',
  {'name': 'slide_agent_pre_pair',
   'method': 'POST',
   'path': '/v1/agent',
-  'cls': 'write',
-  'summary': 'Create an agent for an auto-pair installation. Required permission: `agent:write`.',
+  'cls': 'high_risk',
+  'summary': 'Create an agent for an auto-pair installation. Required '
+             'permission: `agent:write`.',
   'params': [],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: client_id, device_id*, display_name* (* = required)',
+           'desc': 'JSON object with fields: client_id, device_id*, '
+                   'display_name* (* = required)',
            'ct': 'application/json'},
   'oid': 'AgentPrePair'},
  {'name': 'slide_agent_pair',
@@ -201,7 +211,8 @@ OPS = [{'name': 'slide_accounts',
   'params': [],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: client_id, device_id*, pair_code* (* = required)',
+           'desc': 'JSON object with fields: client_id, device_id*, pair_code* '
+                   '(* = required)',
            'ct': 'application/json'},
   'oid': 'AgentPair'},
  {'name': 'slide_agent_by_id',
@@ -224,9 +235,10 @@ OPS = [{'name': 'slide_accounts',
   'method': 'PATCH',
   'path': '/v1/agent/{agent_id}',
   'cls': 'high_risk',
-  'summary': 'Update agent. Updates an agent. While the account has unpaid invoices, an update that only unseals the agent (`sealed: '
-             'false` with `passphrase`) still works; any other field returns 402 `err_payment_required`. Required permission: '
-             '`agent:write`.',
+  'summary': 'Update agent. Updates an agent. While the account has unpaid '
+             'invoices, an update that only unseals the agent (`sealed: false` '
+             'with `passphrase`) still works; any other field returns 402 '
+             '`err_payment_required`. Required permission: `agent:write`.',
   'params': [{'py': 'agent_id',
               'wire': 'agent_id',
               'loc': 'path',
@@ -238,18 +250,24 @@ OPS = [{'name': 'slide_accounts',
               'desc': 'ID of an agent'}],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: agent_mode, alert_configs, alert_not_backing_up_minutes, alert_not_checking_in_minutes, '
-                   'backup_interval_minutes, backup_paused_indefinite, backup_paused_until, backup_resume, backup_schedule, client_id, '
-                   'comments, default_restore_settings, display_name, file_index, file_index_enabled, local_retention_policy, '
-                   'nas_smb_password, nas_smb_username, nas_unc_path, passphrase, sealed, timezone, volumes, volumes_include_default, '
-                   'vss_writer_configs (* = required)',
+           'desc': 'JSON object with fields: agent_mode, alert_configs, '
+                   'alert_not_backing_up_minutes, '
+                   'alert_not_checking_in_minutes, backup_interval_minutes, '
+                   'backup_paused_indefinite, backup_paused_until, '
+                   'backup_resume, backup_schedule, client_id, comments, '
+                   'default_restore_settings, display_name, file_index, '
+                   'file_index_enabled, local_retention_policy, '
+                   'nas_smb_password, nas_smb_username, nas_unc_path, '
+                   'passphrase, sealed, timezone, volumes, '
+                   'volumes_include_default, vss_writer_configs (* = required)',
            'ct': 'application/json'},
   'oid': 'AgentUpdate'},
  {'name': 'slide_file_search',
   'method': 'GET',
   'path': '/v1/agent/{agent_id}/file-search',
   'cls': 'restricted_read',
-  'summary': 'Get the file paths on a system. Required permission: `file_restore:read`.',
+  'summary': 'Get the file paths on a system. Required permission: '
+             '`file_restore:read`.',
   'params': [{'py': 'agent_id',
               'wire': 'agent_id',
               'loc': 'path',
@@ -310,7 +328,8 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/agent/{agent_id}/file-search/version',
   'cls': 'restricted_read',
-  'summary': 'Get the versions of a path. Required permission: `file_restore:read`.',
+  'summary': 'Get the versions of a path. Required permission: '
+             '`file_restore:read`.',
   'params': [{'py': 'agent_id',
               'wire': 'agent_id',
               'loc': 'path',
@@ -328,7 +347,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'The path of the file to get versions for. Must be URL encoded.'},
+              'desc': 'The path of the file to get versions for. Must be URL '
+                      'encoded.'},
              {'py': 'offset',
               'wire': 'offset',
               'loc': 'query',
@@ -355,8 +375,9 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': ['created_time', 'last_modified', 'file_size'],
               'csv': False,
-              'desc': "Sort by a specific field: * `created_time` - the snapshot's creation time * `last_modified` - when the file was "
-                      'last modified * `file_size` - the file size'},
+              'desc': 'Sort by a specific field: * `created_time` - the '
+                      "snapshot's creation time * `last_modified` - when the "
+                      'file was last modified * `file_size` - the file size'},
              {'py': 'sort_asc',
               'wire': 'sort_asc',
               'loc': 'query',
@@ -372,7 +393,8 @@ OPS = [{'name': 'slide_accounts',
   'method': 'POST',
   'path': '/v1/agent/{agent_id}/passphrase',
   'cls': 'high_risk',
-  'summary': 'Add agent passphrase. Required permission: `agent_passphrase:create`.',
+  'summary': 'Add agent passphrase. Required permission: '
+             '`agent_passphrase:create`.',
   'params': [{'py': 'agent_id',
               'wire': 'agent_id',
               'loc': 'path',
@@ -382,13 +404,17 @@ OPS = [{'name': 'slide_accounts',
               'enum': None,
               'csv': False,
               'desc': 'ID of an agent'}],
-  'body': {'kind': 'json', 'req': True, 'desc': 'JSON object with fields: name*, passphrase* (* = required)', 'ct': 'application/json'},
+  'body': {'kind': 'json',
+           'req': True,
+           'desc': 'JSON object with fields: name*, passphrase* (* = required)',
+           'ct': 'application/json'},
   'oid': 'AgentPassphraseAdd'},
  {'name': 'slide_agent_passphrase_delete',
   'method': 'DELETE',
   'path': '/v1/agent/{agent_id}/passphrase/{agent_passphrase_id}',
   'cls': 'high_risk',
-  'summary': 'Delete agent passphrase. Required permission: `agent_passphrase:delete`.',
+  'summary': 'Delete agent passphrase. Required permission: '
+             '`agent_passphrase:delete`.',
   'params': [{'py': 'agent_id',
               'wire': 'agent_id',
               'loc': 'path',
@@ -407,14 +433,18 @@ OPS = [{'name': 'slide_accounts',
               'enum': None,
               'csv': False,
               'desc': 'ID of an agent passphrase'}],
-  'body': {'kind': 'json', 'req': True, 'desc': 'JSON object with fields: passphrase* (* = required)', 'ct': 'application/json'},
+  'body': {'kind': 'json',
+           'req': True,
+           'desc': 'JSON object with fields: passphrase* (* = required)',
+           'ct': 'application/json'},
   'oid': 'AgentPassphraseDelete'},
  {'name': 'slide_agent_services',
   'method': 'GET',
   'path': '/v1/agent/{agent_id}/service',
   'cls': 'restricted_read',
-  'summary': "Get agent services. Agents that don't support service verification, such as Linux agents, have no service settings, so the "
-             'list is empty. Required permission: `agent:read`.',
+  'summary': "Get agent services. Agents that don't support service "
+             'verification, such as Linux agents, have no service settings, so '
+             'the list is empty. Required permission: `agent:read`.',
   'params': [{'py': 'agent_id',
               'wire': 'agent_id',
               'loc': 'path',
@@ -430,8 +460,11 @@ OPS = [{'name': 'slide_accounts',
   'method': 'PATCH',
   'path': '/v1/agent/{agent_id}/service',
   'cls': 'write',
-  'summary': "Update agent services. Agents that don't support service verification, such as Linux agents, have no service settings. "
-             'Updating them returns a `400` with `err_agent_service_verification_unsupported`. Required permission: `agent:write`.',
+  'summary': "Update agent services. Agents that don't support service "
+             'verification, such as Linux agents, have no service settings. '
+             'Updating them returns a `400` with '
+             '`err_agent_service_verification_unsupported`. Required '
+             'permission: `agent:write`.',
   'params': [{'py': 'agent_id',
               'wire': 'agent_id',
               'loc': 'path',
@@ -441,15 +474,21 @@ OPS = [{'name': 'slide_accounts',
               'enum': None,
               'csv': False,
               'desc': 'ID of an agent'}],
-  'body': {'kind': 'json', 'req': True, 'desc': 'JSON object with fields: services* (* = required)', 'ct': 'application/json'},
+  'body': {'kind': 'json',
+           'req': True,
+           'desc': 'JSON object with fields: services* (* = required)',
+           'ct': 'application/json'},
   'oid': 'AgentServiceUpdate'},
  {'name': 'slide_agent_service_reset',
   'method': 'POST',
   'path': '/v1/agent/{agent_id}/service/reset',
   'cls': 'write',
-  'summary': "Reset all of an agent's service verification settings to system defaults. Agents that don't support service verification, "
-             'such as Linux agents, have no service settings. Resetting them returns a `400` with '
-             '`err_agent_service_verification_unsupported`. Required permission: `agent:write`.',
+  'summary': "Reset all of an agent's service verification settings to system "
+             "defaults. Agents that don't support service verification, such "
+             'as Linux agents, have no service settings. Resetting them '
+             'returns a `400` with '
+             '`err_agent_service_verification_unsupported`. Required '
+             'permission: `agent:write`.',
   'params': [{'py': 'agent_id',
               'wire': 'agent_id',
               'loc': 'path',
@@ -465,9 +504,13 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/alert',
   'cls': 'read',
-  'summary': 'List alerts. Different filters combine with AND; repeating one combines its values with OR. Duplicate or unknown values are '
-             'a 400. By default the list leaves out silenced alerts: alerts recorded without notifications (while their type was paused or '
-             'turned off, during a maintenance window, or on a Box whose service is paused or canceled) that no user has since un-silence…',
+  'summary': 'List alerts. Different filters combine with AND; repeating one '
+             'combines its values with OR. Duplicate or unknown values are a '
+             '400. By default the list leaves out silenced alerts: alerts '
+             'recorded without notifications (while their type was paused or '
+             'turned off, during a maintenance window, or on a Box whose '
+             'service is paused or canceled) that no user has since '
+             'un-silence…',
   'params': [{'py': 'device_id',
               'wire': 'device_id',
               'loc': 'query',
@@ -543,16 +586,24 @@ OPS = [{'name': 'slide_accounts',
                        'saas_connection_failed',
                        'saas_discovery_failed'],
               'csv': False,
-              'desc': 'Only alerts of these types. Repeat the parameter for more than one.'},
+              'desc': 'Only alerts of these types. Repeat the parameter for '
+                      'more than one.'},
              {'py': 'category',
               'wire': 'category',
               'loc': 'query',
               'req': False,
               'type': 'array',
               'item': 'string',
-              'enum': ['backup', 'verification', 'restore', 'appliance', 'connection', 'security', 'billing'],
+              'enum': ['backup',
+                       'verification',
+                       'restore',
+                       'appliance',
+                       'connection',
+                       'security',
+                       'billing'],
               'csv': False,
-              'desc': 'Only these categories. Repeat the parameter for more than one.'},
+              'desc': 'Only these categories. Repeat the parameter for more '
+                      'than one.'},
              {'py': 'priority',
               'wire': 'priority',
               'loc': 'query',
@@ -561,7 +612,8 @@ OPS = [{'name': 'slide_accounts',
               'item': 'string',
               'enum': ['critical', 'high', 'medium', 'low', 'informational'],
               'csv': False,
-              'desc': 'Only these priorities. Repeat the parameter for more than one.'},
+              'desc': 'Only these priorities. Repeat the parameter for more '
+                      'than one.'},
              {'py': 'resolved',
               'wire': 'resolved',
               'loc': 'query',
@@ -579,7 +631,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Also list silenced alerts (those with `silenced_reason`). By default they are left out.'},
+              'desc': 'Also list silenced alerts (those with '
+                      '`silenced_reason`). By default they are left out.'},
              {'py': 'resolved_after',
               'wire': 'resolved_after',
               'loc': 'query',
@@ -588,7 +641,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Only currently resolved alerts whose resolved_at is strictly after this RFC3339 timestamp.'},
+              'desc': 'Only currently resolved alerts whose resolved_at is '
+                      'strictly after this RFC3339 timestamp.'},
              {'py': 'resolved_before',
               'wire': 'resolved_before',
               'loc': 'query',
@@ -597,7 +651,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Only currently resolved alerts whose resolved_at is at or before this RFC3339 timestamp.'},
+              'desc': 'Only currently resolved alerts whose resolved_at is at '
+                      'or before this RFC3339 timestamp.'},
              {'py': 'offset',
               'wire': 'offset',
               'loc': 'query',
@@ -642,7 +697,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter results to after a specific creation timestamp (RFC3339 format)'},
+              'desc': 'Filter results to after a specific creation timestamp '
+                      '(RFC3339 format)'},
              {'py': 'created_before',
               'wire': 'created_before',
               'loc': 'query',
@@ -651,25 +707,35 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter results to before a specific creation timestamp (RFC3339 format)'}],
+              'desc': 'Filter results to before a specific creation timestamp '
+                      '(RFC3339 format)'}],
   'body': None,
   'oid': 'Alerts'},
  {'name': 'slide_alert_types',
   'method': 'GET',
   'path': '/v1/alert-type',
   'cls': 'read',
-  'summary': 'List alert types. The catalog of alert types this account can receive: what each one means, its category, its default '
-             "priority and how it resolves. Types that need a feature the account doesn't have (for example agentless backup) are left "
-             'out. Required permission: `alert:read`.',
+  'summary': 'List alert types. The catalog of alert types this account can '
+             'receive: what each one means, its category, its default priority '
+             'and how it resolves. Types that need a feature the account '
+             "doesn't have (for example agentless backup) are left out. "
+             'Required permission: `alert:read`.',
   'params': [{'py': 'category',
               'wire': 'category',
               'loc': 'query',
               'req': False,
               'type': 'array',
               'item': 'string',
-              'enum': ['backup', 'verification', 'restore', 'appliance', 'connection', 'security', 'billing'],
+              'enum': ['backup',
+                       'verification',
+                       'restore',
+                       'appliance',
+                       'connection',
+                       'security',
+                       'billing'],
               'csv': False,
-              'desc': 'Only these categories. Repeat the parameter for more than one.'},
+              'desc': 'Only these categories. Repeat the parameter for more '
+                      'than one.'},
              {'py': 'offset',
               'wire': 'offset',
               'loc': 'query',
@@ -694,7 +760,8 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/alert-type/{alert_type}',
   'cls': 'read',
-  'summary': "Get alert type. Returns 404 for an alert type this account can't receive. Required permission: `alert:read`.",
+  'summary': "Get alert type. Returns 404 for an alert type this account can't "
+             'receive. Required permission: `alert:read`.',
   'params': [{'py': 'alert_type',
               'wire': 'alert_type',
               'loc': 'path',
@@ -703,15 +770,18 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'An alert type key, as listed in the `AlertType` schema or returned by `GET /v1/alert-type`. A well-formed key the '
-                      "server doesn't know, or one this account can't receive, is a 404."}],
+              'desc': 'An alert type key, as listed in the `AlertType` schema '
+                      'or returned by `GET /v1/alert-type`. A well-formed key '
+                      "the server doesn't know, or one this account can't "
+                      'receive, is a 404.'}],
   'body': None,
   'oid': 'AlertTypeByID'},
  {'name': 'slide_alert_by_id',
   'method': 'GET',
   'path': '/v1/alert/{alert_id}',
   'cls': 'read',
-  'summary': 'Get alert. Returns the alert whether or not it is silenced; a silenced alert carries `silenced_reason`. Required permission: '
+  'summary': 'Get alert. Returns the alert whether or not it is silenced; a '
+             'silenced alert carries `silenced_reason`. Required permission: '
              '`alert:read`.',
   'params': [{'py': 'alert_id',
               'wire': 'alert_id',
@@ -728,9 +798,12 @@ OPS = [{'name': 'slide_accounts',
   'method': 'PATCH',
   'path': '/v1/alert/{alert_id}',
   'cls': 'write',
-  'summary': 'Update alert. Resolve an alert with `{"resolved": true}`, or reopen it with `{"resolved": false}`. Reopening fails with 409 '
-             '(`err_alert_already_open`) when another alert is already open for the same item. When that alert is visible to the caller, '
-             '`details` also names it, as `Open alert ID: al_…`. Required permission: `alert:write`.',
+  'summary': 'Update alert. Resolve an alert with `{"resolved": true}`, or '
+             'reopen it with `{"resolved": false}`. Reopening fails with 409 '
+             '(`err_alert_already_open`) when another alert is already open '
+             'for the same item. When that alert is visible to the caller, '
+             '`details` also names it, as `Open alert ID: al_…`. Required '
+             'permission: `alert:write`.',
   'params': [{'py': 'alert_id',
               'wire': 'alert_id',
               'loc': 'path',
@@ -740,14 +813,19 @@ OPS = [{'name': 'slide_accounts',
               'enum': None,
               'csv': False,
               'desc': 'ID of an alert'}],
-  'body': {'kind': 'json', 'req': True, 'desc': 'JSON object with fields: resolved (* = required)', 'ct': 'application/json'},
+  'body': {'kind': 'json',
+           'req': True,
+           'desc': 'JSON object with fields: resolved (* = required)',
+           'ct': 'application/json'},
   'oid': 'AlertUpdate'},
  {'name': 'slide_audits',
   'method': 'GET',
   'path': '/v1/audit',
   'cls': 'restricted_read',
-  'summary': 'List audit logs. SaaS audit logs use the resource types `saas_tenant`, `saas_resource`, `saas_application` and '
-             "`saas_restore`. On-demand SaaS backups and discoveries, and cancels of SaaS backups and discoveries, aren't recorded yet. "
+  'summary': 'List audit logs. SaaS audit logs use the resource types '
+             '`saas_tenant`, `saas_resource`, `saas_application` and '
+             '`saas_restore`. On-demand SaaS backups and discoveries, and '
+             "cancels of SaaS backups and discoveries, aren't recorded yet. "
              'Required permission: `audit:read`.',
   'params': [{'py': 'offset',
               'wire': 'offset',
@@ -793,8 +871,10 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Exact ID of the directly affected resource. For a Box, this returns events for the Box itself. Combine with '
-                      'client_id and audit_time_after or audit_time_before to narrow the history.'},
+              'desc': 'Exact ID of the directly affected resource. For a Box, '
+                      'this returns events for the Box itself. Combine with '
+                      'client_id and audit_time_after or audit_time_before to '
+                      'narrow the history.'},
              {'py': 'client_id',
               'wire': 'client_id',
               'loc': 'query',
@@ -830,7 +910,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter audit logs to before a specific audit timestamp (RFC3339 format)'},
+              'desc': 'Filter audit logs to before a specific audit timestamp '
+                      '(RFC3339 format)'},
              {'py': 'audit_time_after',
               'wire': 'audit_time_after',
               'loc': 'query',
@@ -839,7 +920,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter audit logs to after a specific audit timestamp (RFC3339 format)'}],
+              'desc': 'Filter audit logs to after a specific audit timestamp '
+                      '(RFC3339 format)'}],
   'body': None,
   'oid': 'Audits'},
  {'name': 'slide_audit_actions',
@@ -889,7 +971,8 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/audit/resource',
   'cls': 'restricted_read',
-  'summary': 'List audit resource types. SaaS audit logs use the resource types `saas_tenant`, `saas_resource`, `saas_application` and '
+  'summary': 'List audit resource types. SaaS audit logs use the resource '
+             'types `saas_tenant`, `saas_resource`, `saas_application` and '
              '`saas_restore`. Required permission: `audit:read`.',
   'params': [{'py': 'offset',
               'wire': 'offset',
@@ -949,9 +1032,11 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/backup',
   'cls': 'restricted_read',
-  'summary': 'List backups. Returns a paginated list of backups. Backup record history details: - The last 10 backups will always be '
-             'available. - Successful backups are removed when the related snapshot is removed. - Unsuccessful backups older than 30 days '
-             'are removed. Required permission: `backup:read`.',
+  'summary': 'List backups. Returns a paginated list of backups. Backup record '
+             'history details: - The last 10 backups will always be available. '
+             '- Successful backups are removed when the related snapshot is '
+             'removed. - Unsuccessful backups older than 30 days are removed. '
+             'Required permission: `backup:read`.',
   'params': [{'py': 'agent_id',
               'wire': 'agent_id',
               'loc': 'query',
@@ -1005,7 +1090,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter snapshots created after a specific backup start time (RFC3339 format)'},
+              'desc': 'Filter snapshots created after a specific backup start '
+                      'time (RFC3339 format)'},
              {'py': 'backup_started_before',
               'wire': 'backup_started_before',
               'loc': 'query',
@@ -1014,7 +1100,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter snapshots created before a specific backup start time (RFC3339 format)'},
+              'desc': 'Filter snapshots created before a specific backup start '
+                      'time (RFC3339 format)'},
              {'py': 'backup_ended_after',
               'wire': 'backup_ended_after',
               'loc': 'query',
@@ -1023,7 +1110,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter snapshots completed after a specific backup end time (RFC3339 format)'},
+              'desc': 'Filter snapshots completed after a specific backup end '
+                      'time (RFC3339 format)'},
              {'py': 'backup_ended_before',
               'wire': 'backup_ended_before',
               'loc': 'query',
@@ -1032,7 +1120,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter snapshots completed before a specific backup end time (RFC3339 format)'},
+              'desc': 'Filter snapshots completed before a specific backup end '
+                      'time (RFC3339 format)'},
              {'py': 'sort_by',
               'wire': 'sort_by',
               'loc': 'query',
@@ -1059,7 +1148,10 @@ OPS = [{'name': 'slide_accounts',
   'cls': 'write',
   'summary': 'Start backup. Required permission: `backup:start`.',
   'params': [],
-  'body': {'kind': 'json', 'req': True, 'desc': 'JSON object with fields: agent_id* (* = required)', 'ct': 'application/json'},
+  'body': {'kind': 'json',
+           'req': True,
+           'desc': 'JSON object with fields: agent_id* (* = required)',
+           'ct': 'application/json'},
   'oid': 'BackupStart'},
  {'name': 'slide_backup_by_id',
   'method': 'GET',
@@ -1081,8 +1173,10 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/billing/credit-memo',
   'cls': 'restricted_read',
-  'summary': 'List billing credit memos. Returns credit memos and their complete line items for the authenticated account, newest first. '
-             "All monetary amounts are in the currency's smallest unit. Required permission: `billing:read`.",
+  'summary': 'List billing credit memos. Returns credit memos and their '
+             'complete line items for the authenticated account, newest first. '
+             "All monetary amounts are in the currency's smallest unit. "
+             'Required permission: `billing:read`.',
   'params': [{'py': 'offset',
               'wire': 'offset',
               'loc': 'query',
@@ -1107,8 +1201,10 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/billing/invoice',
   'cls': 'restricted_read',
-  'summary': 'List billing invoices. Returns finalized invoices and their complete line items for the authenticated account, newest first. '
-             "All monetary amounts are in the currency's smallest unit. Required permission: `billing:read`.",
+  'summary': 'List billing invoices. Returns finalized invoices and their '
+             'complete line items for the authenticated account, newest first. '
+             "All monetary amounts are in the currency's smallest unit. "
+             'Required permission: `billing:read`.',
   'params': [{'py': 'offset',
               'wire': 'offset',
               'loc': 'query',
@@ -1133,8 +1229,10 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/billing/quote',
   'cls': 'restricted_read',
-  'summary': 'List open quotes. Returns open quotes for the authenticated account, newest first. Unlike the other billing endpoints, quote '
-             'amounts are in major currency units (for example, dollars). Required permission: `billing:read`.',
+  'summary': 'List open quotes. Returns open quotes for the authenticated '
+             'account, newest first. Unlike the other billing endpoints, quote '
+             'amounts are in major currency units (for example, dollars). '
+             'Required permission: `billing:read`.',
   'params': [{'py': 'offset',
               'wire': 'offset',
               'loc': 'query',
@@ -1159,8 +1257,10 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/billing/subscription',
   'cls': 'restricted_read',
-  'summary': 'List subscriptions and licenses. Returns licensed service instances for the authenticated account, newest first. Each item '
-             'has quantity one and can be grouped by SKU to calculate license counts. Required permission: `billing:read`.',
+  'summary': 'List subscriptions and licenses. Returns licensed service '
+             'instances for the authenticated account, newest first. Each item '
+             'has quantity one and can be grouped by SKU to calculate license '
+             'counts. Required permission: `billing:read`.',
   'params': [{'py': 'offset',
               'wire': 'offset',
               'loc': 'query',
@@ -1230,7 +1330,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter results to after a specific creation timestamp (RFC3339 format)'},
+              'desc': 'Filter results to after a specific creation timestamp '
+                      '(RFC3339 format)'},
              {'py': 'created_before',
               'wire': 'created_before',
               'loc': 'query',
@@ -1239,7 +1340,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter results to before a specific creation timestamp (RFC3339 format)'}],
+              'desc': 'Filter results to before a specific creation timestamp '
+                      '(RFC3339 format)'}],
   'body': None,
   'oid': 'Clients'},
  {'name': 'slide_client_create',
@@ -1248,7 +1350,10 @@ OPS = [{'name': 'slide_accounts',
   'cls': 'write',
   'summary': 'Create client. Required permission: `client:create`.',
   'params': [],
-  'body': {'kind': 'json', 'req': True, 'desc': 'JSON object with fields: comments, name* (* = required)', 'ct': 'application/json'},
+  'body': {'kind': 'json',
+           'req': True,
+           'desc': 'JSON object with fields: comments, name* (* = required)',
+           'ct': 'application/json'},
   'oid': 'ClientCreate'},
  {'name': 'slide_client_delete',
   'method': 'DELETE',
@@ -1296,7 +1401,10 @@ OPS = [{'name': 'slide_accounts',
               'enum': None,
               'csv': False,
               'desc': 'ID of a client'}],
-  'body': {'kind': 'json', 'req': True, 'desc': 'JSON object with fields: comments, name (* = required)', 'ct': 'application/json'},
+  'body': {'kind': 'json',
+           'req': True,
+           'desc': 'JSON object with fields: comments, name (* = required)',
+           'ct': 'application/json'},
   'oid': 'ClientUpdate'},
  {'name': 'slide_devices',
   'method': 'GET',
@@ -1356,7 +1464,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Return visible devices with this exact, case-sensitive Slide serial number.'},
+              'desc': 'Return visible devices with this exact, case-sensitive '
+                      'Slide serial number.'},
              {'py': 'created_after',
               'wire': 'created_after',
               'loc': 'query',
@@ -1365,7 +1474,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter results to after a specific creation timestamp (RFC3339 format)'},
+              'desc': 'Filter results to after a specific creation timestamp '
+                      '(RFC3339 format)'},
              {'py': 'created_before',
               'wire': 'created_before',
               'loc': 'query',
@@ -1374,7 +1484,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter results to before a specific creation timestamp (RFC3339 format)'}],
+              'desc': 'Filter results to before a specific creation timestamp '
+                      '(RFC3339 format)'}],
   'body': None,
   'oid': 'Devices'},
  {'name': 'slide_device_by_id',
@@ -1409,14 +1520,16 @@ OPS = [{'name': 'slide_accounts',
               'desc': 'ID of a device'}],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: client_id, display_name, hostname, multi_tenant, remote_backup_mode (* = required)',
+           'desc': 'JSON object with fields: client_id, display_name, '
+                   'hostname, multi_tenant, remote_backup_mode (* = required)',
            'ct': 'application/json'},
   'oid': 'DeviceUpdate'},
  {'name': 'slide_device_network_get',
   'method': 'GET',
   'path': '/v1/device/{device_id}/network',
   'cls': 'read',
-  'summary': 'Get device network configuration. Get the current network configuration for a device. Required permission: `device:read`.',
+  'summary': 'Get device network configuration. Get the current network '
+             'configuration for a device. Required permission: `device:read`.',
   'params': [{'py': 'device_id',
               'wire': 'device_id',
               'loc': 'path',
@@ -1432,8 +1545,10 @@ OPS = [{'name': 'slide_accounts',
   'method': 'PATCH',
   'path': '/v1/device/{device_id}/network',
   'cls': 'write',
-  'summary': 'Update device network configuration. Update the network configuration for a device. The configuration is tested after it is '
-             'applied, and rolled back if invalid. Required permission: `device:write`.',
+  'summary': 'Update device network configuration. Update the network '
+             'configuration for a device. The configuration is tested after it '
+             'is applied, and rolled back if invalid. Required permission: '
+             '`device:write`.',
   'params': [{'py': 'device_id',
               'wire': 'device_id',
               'loc': 'path',
@@ -1445,15 +1560,17 @@ OPS = [{'name': 'slide_accounts',
               'desc': 'ID of a device'}],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: dns_server_primary, dns_server_secondary, network_address, network_gateway, network_mode (* = '
-                   'required)',
+           'desc': 'JSON object with fields: dns_server_primary, '
+                   'dns_server_secondary, network_address, network_gateway, '
+                   'network_mode (* = required)',
            'ct': 'application/json'},
   'oid': 'DeviceNetworkUpdate'},
  {'name': 'slide_device_power_off',
   'method': 'POST',
   'path': '/v1/device/{device_id}/shutdown/poweroff',
   'cls': 'high_risk',
-  'summary': 'Power off a device. Requests a device to power off. Required permission: `device:write`.',
+  'summary': 'Power off a device. Requests a device to power off. Required '
+             'permission: `device:write`.',
   'params': [{'py': 'device_id',
               'wire': 'device_id',
               'loc': 'path',
@@ -1469,7 +1586,8 @@ OPS = [{'name': 'slide_accounts',
   'method': 'POST',
   'path': '/v1/device/{device_id}/shutdown/reboot',
   'cls': 'high_risk',
-  'summary': 'Reboot a device. Requests a device to reboot. Required permission: `device:write`.',
+  'summary': 'Reboot a device. Requests a device to reboot. Required '
+             'permission: `device:write`.',
   'params': [{'py': 'device_id',
               'wire': 'device_id',
               'loc': 'path',
@@ -1485,7 +1603,8 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/device/{device_id}/vlan',
   'cls': 'read',
-  'summary': 'List device VLANs. List all virtual interfaces (VLANs) for a device. Required permission: `device:read`.',
+  'summary': 'List device VLANs. List all virtual interfaces (VLANs) for a '
+             'device. Required permission: `device:read`.',
   'params': [{'py': 'device_id',
               'wire': 'device_id',
               'loc': 'path',
@@ -1501,7 +1620,8 @@ OPS = [{'name': 'slide_accounts',
   'method': 'POST',
   'path': '/v1/device/{device_id}/vlan',
   'cls': 'write',
-  'summary': 'Create device VLAN. Create a new virtual interface (VLAN) for a device. Required permission: `device:write`.',
+  'summary': 'Create device VLAN. Create a new virtual interface (VLAN) for a '
+             'device. Required permission: `device:write`.',
   'params': [{'py': 'device_id',
               'wire': 'device_id',
               'loc': 'path',
@@ -1513,14 +1633,17 @@ OPS = [{'name': 'slide_accounts',
               'desc': 'ID of a device'}],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: gateway, ip_address, name*, network_mode*, network_update_pending, vlan_tag* (* = required)',
+           'desc': 'JSON object with fields: gateway, ip_address, name*, '
+                   'network_mode*, network_update_pending, vlan_tag* (* = '
+                   'required)',
            'ct': 'application/json'},
   'oid': 'DeviceVLANCreate'},
  {'name': 'slide_device_vlandelete',
   'method': 'DELETE',
   'path': '/v1/device/{device_id}/vlan/{vlan_id}',
   'cls': 'high_risk',
-  'summary': 'Delete device VLAN. Delete a virtual interface (VLAN) for a device. Required permission: `device:write`.',
+  'summary': 'Delete device VLAN. Delete a virtual interface (VLAN) for a '
+             'device. Required permission: `device:write`.',
   'params': [{'py': 'device_id',
               'wire': 'device_id',
               'loc': 'path',
@@ -1545,7 +1668,8 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/device/{device_id}/vlan/{vlan_id}',
   'cls': 'read',
-  'summary': 'Get device VLAN. Get a specific virtual interface (VLAN) for a device. Required permission: `device:read`.',
+  'summary': 'Get device VLAN. Get a specific virtual interface (VLAN) for a '
+             'device. Required permission: `device:read`.',
   'params': [{'py': 'device_id',
               'wire': 'device_id',
               'loc': 'path',
@@ -1570,7 +1694,8 @@ OPS = [{'name': 'slide_accounts',
   'method': 'PATCH',
   'path': '/v1/device/{device_id}/vlan/{vlan_id}',
   'cls': 'write',
-  'summary': 'Update device VLAN. Update a virtual interface (VLAN) for a device. Required permission: `device:write`.',
+  'summary': 'Update device VLAN. Update a virtual interface (VLAN) for a '
+             'device. Required permission: `device:write`.',
   'params': [{'py': 'device_id',
               'wire': 'device_id',
               'loc': 'path',
@@ -1591,7 +1716,9 @@ OPS = [{'name': 'slide_accounts',
               'desc': 'The ID of the VLAN'}],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: gateway, ip_address, name, network_mode, network_update_pending, vlan_tag (* = required)',
+           'desc': 'JSON object with fields: gateway, ip_address, name, '
+                   'network_mode, network_update_pending, vlan_tag (* = '
+                   'required)',
            'ct': 'application/json'},
   'oid': 'DeviceVLANUpdate'},
  {'name': 'slide_hypervisors',
@@ -1668,20 +1795,25 @@ OPS = [{'name': 'slide_accounts',
   'method': 'POST',
   'path': '/v1/hypervisor',
   'cls': 'write',
-  'summary': "Connect a hypervisor. Connects a hypervisor-capable agent's host as a managed hypervisor, so its virtual machines can be "
-             'discovered and protected. Only Hyper-V is supported today. Required permission: `hypervisor:create`.',
+  'summary': "Connect a hypervisor. Connects a hypervisor-capable agent's host "
+             'as a managed hypervisor, so its virtual machines can be '
+             'discovered and protected. Only Hyper-V is supported today. '
+             'Required permission: `hypervisor:create`.',
   'params': [],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: auto_protect, connection*, default_snapshot_consistency, display_name (* = required)',
+           'desc': 'JSON object with fields: auto_protect, connection*, '
+                   'default_snapshot_consistency, display_name (* = required)',
            'ct': 'application/json'},
   'oid': 'HypervisorCreate'},
  {'name': 'slide_hypervisor_capable_agents',
   'method': 'GET',
   'path': '/v1/hypervisor/capable-agents',
   'cls': 'read',
-  'summary': 'List hypervisor-capable agents. Lists agents paired to a Slide Box that are capable of hosting a hypervisor connection and '
-             'are not already linked to one. Use the returned agent_id to connect a hypervisor. Required permission: `hypervisor:read`.',
+  'summary': 'List hypervisor-capable agents. Lists agents paired to a Slide '
+             'Box that are capable of hosting a hypervisor connection and are '
+             'not already linked to one. Use the returned agent_id to connect '
+             'a hypervisor. Required permission: `hypervisor:read`.',
   'params': [{'py': 'device_id',
               'wire': 'device_id',
               'loc': 'query',
@@ -1770,15 +1902,18 @@ OPS = [{'name': 'slide_accounts',
               'desc': 'ID of a hypervisor connection'}],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: auto_protect, default_snapshot_consistency, display_name (* = required)',
+           'desc': 'JSON object with fields: auto_protect, '
+                   'default_snapshot_consistency, display_name (* = required)',
            'ct': 'application/json'},
   'oid': 'HypervisorUpdate'},
  {'name': 'slide_hypervisor_vms',
   'method': 'GET',
   'path': '/v1/hypervisor/{hypervisor_id}/vm',
   'cls': 'read',
-  'summary': "List a hypervisor's virtual machines. Lists virtual machines discovered through hypervisor inventory. A VM is not a "
-             'backupable agent until it is protected. Required permission: `hypervisor_guest:read`.',
+  'summary': "List a hypervisor's virtual machines. Lists virtual machines "
+             'discovered through hypervisor inventory. A VM is not a '
+             'backupable agent until it is protected. Required permission: '
+             '`hypervisor_guest:read`.',
   'params': [{'py': 'hypervisor_id',
               'wire': 'hypervisor_id',
               'loc': 'path',
@@ -1830,7 +1965,8 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/hypervisor/{hypervisor_id}/vm/{vm_id}',
   'cls': 'read',
-  'summary': 'Get virtual machine. Required permission: `hypervisor_guest:read`.',
+  'summary': 'Get virtual machine. Required permission: '
+             '`hypervisor_guest:read`.',
   'params': [{'py': 'hypervisor_id',
               'wire': 'hypervisor_id',
               'loc': 'path',
@@ -1848,14 +1984,16 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Hypervisor-native identifier of a virtual machine. Opaque; format depends on hypervisor_type.'}],
+              'desc': 'Hypervisor-native identifier of a virtual machine. '
+                      'Opaque; format depends on hypervisor_type.'}],
   'body': None,
   'oid': 'HypervisorVMByID'},
  {'name': 'slide_hypervisor_vmprotect',
   'method': 'POST',
   'path': '/v1/hypervisor/{hypervisor_id}/vm/{vm_id}/protect',
   'cls': 'write',
-  'summary': 'Protect a virtual machine. Creates a real, backupable agent for a discovered virtual machine. Required permission: '
+  'summary': 'Protect a virtual machine. Creates a real, backupable agent for '
+             'a discovered virtual machine. Required permission: '
              '`hypervisor:write`.',
   'params': [{'py': 'hypervisor_id',
               'wire': 'hypervisor_id',
@@ -1874,20 +2012,26 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Hypervisor-native identifier of a virtual machine. Opaque; format depends on hypervisor_type.'}],
-  'body': {'kind': 'json', 'req': False, 'desc': 'JSON object with fields: client_id (* = required)', 'ct': 'application/json'},
+              'desc': 'Hypervisor-native identifier of a virtual machine. '
+                      'Opaque; format depends on hypervisor_type.'}],
+  'body': {'kind': 'json',
+           'req': False,
+           'desc': 'JSON object with fields: client_id (* = required)',
+           'ct': 'application/json'},
   'oid': 'HypervisorVMProtect'},
  {'name': 'slide_nasagent_create',
   'method': 'POST',
   'path': '/v1/nas-agent',
   'cls': 'write',
-  'summary': 'Create a NAS agent. Creates a NAS agent that backs up files from an SMB share. Tests SMB credentials against the specified '
-             'device before creating the agent. Required permission: `agent:pair`.',
+  'summary': 'Create a NAS agent. Creates a NAS agent that backs up files from '
+             'an SMB share. Tests SMB credentials against the specified device '
+             'before creating the agent. Required permission: `agent:pair`.',
   'params': [],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: client_id, device_id*, display_name*, nas_smb_password, nas_smb_username, nas_unc_path*, '
-                   'timezone* (* = required)',
+           'desc': 'JSON object with fields: client_id, device_id*, '
+                   'display_name*, nas_smb_password, nas_smb_username, '
+                   'nas_unc_path*, timezone* (* = required)',
            'ct': 'application/json'},
   'oid': 'NASAgentCreate'},
  {'name': 'slide_networks',
@@ -1948,7 +2092,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter results to after a specific creation timestamp (RFC3339 format)'},
+              'desc': 'Filter results to after a specific creation timestamp '
+                      '(RFC3339 format)'},
              {'py': 'created_before',
               'wire': 'created_before',
               'loc': 'query',
@@ -1957,7 +2102,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter results to before a specific creation timestamp (RFC3339 format)'}],
+              'desc': 'Filter results to before a specific creation timestamp '
+                      '(RFC3339 format)'}],
   'body': None,
   'oid': 'Networks'},
  {'name': 'slide_network_create',
@@ -1968,8 +2114,10 @@ OPS = [{'name': 'slide_accounts',
   'params': [],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: bridge_device_id, client_id, comments, dhcp, dhcp_range_end, dhcp_range_start, internet, '
-                   'name*, nameservers, router_prefix, type*, vlan_tag, wg, wg_prefix (* = required)',
+           'desc': 'JSON object with fields: bridge_device_id, client_id, '
+                   'comments, dhcp, dhcp_range_end, dhcp_range_start, '
+                   'internet, name*, nameservers, router_prefix, type*, '
+                   'vlan_tag, wg, wg_prefix (* = required)',
            'ct': 'application/json'},
   'oid': 'NetworkCreate'},
  {'name': 'slide_network_delete',
@@ -2020,8 +2168,10 @@ OPS = [{'name': 'slide_accounts',
               'desc': 'ID of an network'}],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: client_id, comments, dhcp, dhcp_range_end, dhcp_range_start, internet, name, nameservers, '
-                   'router_prefix, vlan_tag, wg, wg_prefix (* = required)',
+           'desc': 'JSON object with fields: client_id, comments, dhcp, '
+                   'dhcp_range_end, dhcp_range_start, internet, name, '
+                   'nameservers, router_prefix, vlan_tag, wg, wg_prefix (* = '
+                   'required)',
            'ct': 'application/json'},
   'oid': 'NetworkUpdate'},
  {'name': 'slide_network_ipsec_conn_create',
@@ -2040,7 +2190,8 @@ OPS = [{'name': 'slide_accounts',
               'desc': 'ID of an network'}],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: name*, remote_addrs*, remote_networks* (* = required)',
+           'desc': 'JSON object with fields: name*, remote_addrs*, '
+                   'remote_networks* (* = required)',
            'ct': 'application/json'},
   'oid': 'NetworkIPSecConnCreate'},
  {'name': 'slide_network_ipsec_conn_delete',
@@ -2093,7 +2244,8 @@ OPS = [{'name': 'slide_accounts',
               'desc': 'ID of an IPsec connection'}],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: name, remote_addrs, remote_networks (* = required)',
+           'desc': 'JSON object with fields: name, remote_addrs, '
+                   'remote_networks (* = required)',
            'ct': 'application/json'},
   'oid': 'NetworkIPSecConnUpdate'},
  {'name': 'slide_network_port_forward_create',
@@ -2110,7 +2262,10 @@ OPS = [{'name': 'slide_accounts',
               'enum': None,
               'csv': False,
               'desc': 'ID of an network'}],
-  'body': {'kind': 'json', 'req': True, 'desc': 'JSON object with fields: dest*, proto* (* = required)', 'ct': 'application/json'},
+  'body': {'kind': 'json',
+           'req': True,
+           'desc': 'JSON object with fields: dest*, proto* (* = required)',
+           'ct': 'application/json'},
   'oid': 'NetworkPortForwardCreate'},
  {'name': 'slide_network_port_forward_delete',
   'method': 'DELETE',
@@ -2160,7 +2315,10 @@ OPS = [{'name': 'slide_accounts',
               'enum': None,
               'csv': False,
               'desc': 'ID of a port forward definition'}],
-  'body': {'kind': 'json', 'req': True, 'desc': 'JSON object with fields: dest, proto (* = required)', 'ct': 'application/json'},
+  'body': {'kind': 'json',
+           'req': True,
+           'desc': 'JSON object with fields: dest, proto (* = required)',
+           'ct': 'application/json'},
   'oid': 'NetworkPortForwardUpdate'},
  {'name': 'slide_network_wgpeer_create',
   'method': 'POST',
@@ -2178,7 +2336,8 @@ OPS = [{'name': 'slide_accounts',
               'desc': 'ID of an network'}],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: peer_name*, remote_networks (* = required)',
+           'desc': 'JSON object with fields: peer_name*, remote_networks (* = '
+                   'required)',
            'ct': 'application/json'},
   'oid': 'NetworkWGPeerCreate'},
  {'name': 'slide_network_wgpeer_delete',
@@ -2231,15 +2390,17 @@ OPS = [{'name': 'slide_accounts',
               'desc': 'ID of a WireGuard peer'}],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: peer_name, remote_networks (* = required)',
+           'desc': 'JSON object with fields: peer_name, remote_networks (* = '
+                   'required)',
            'ct': 'application/json'},
   'oid': 'NetworkWGPeerUpdate'},
  {'name': 'slide_reports',
   'method': 'GET',
   'path': '/v1/report',
   'cls': 'read',
-  'summary': "List reports. Lists the account's client reports. Reports that cover all clients, made in Slide Console, are left out. "
-             'Required permission: `report:read`.',
+  'summary': "List reports. Lists the account's client reports. Reports that "
+             'cover all clients, made in Slide Console, are left out. Required '
+             'permission: `report:read`.',
   'params': [{'py': 'offset',
               'wire': 'offset',
               'loc': 'query',
@@ -2291,20 +2452,24 @@ OPS = [{'name': 'slide_accounts',
   'method': 'POST',
   'path': '/v1/report',
   'cls': 'write',
-  'summary': 'Create report. Creates a report for one client. The new report has no schedule; set one with `PUT '
-             '/v1/report/{report_id}/schedule`. Fails with 400 `err_report_limit_reached` when the account already has 500 reports. '
-             'Required permission: `report:create`.',
+  'summary': 'Create report. Creates a report for one client. The new report '
+             'has no schedule; set one with `PUT '
+             '/v1/report/{report_id}/schedule`. Fails with 400 '
+             '`err_report_limit_reached` when the account already has 500 '
+             'reports. Required permission: `report:create`.',
   'params': [],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: client_id*, datasets*, name*, template_id, window* (* = required)',
+           'desc': 'JSON object with fields: client_id*, datasets*, name*, '
+                   'template_id, window* (* = required)',
            'ct': 'application/json'},
   'oid': 'ReportCreate'},
  {'name': 'slide_report_delete',
   'method': 'DELETE',
   'path': '/v1/report/{report_id}',
   'cls': 'high_risk',
-  'summary': 'Delete report. Deletes a client report and its schedule. Required permission: `report:delete`.',
+  'summary': 'Delete report. Deletes a client report and its schedule. '
+             'Required permission: `report:delete`.',
   'params': [{'py': 'report_id',
               'wire': 'report_id',
               'loc': 'path',
@@ -2320,7 +2485,8 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/report/{report_id}',
   'cls': 'read',
-  'summary': 'Get report. Gets a client report. A report that covers all clients, made in Slide Console, is not found. Required '
+  'summary': 'Get report. Gets a client report. A report that covers all '
+             'clients, made in Slide Console, is not found. Required '
              'permission: `report:read`.',
   'params': [{'py': 'report_id',
               'wire': 'report_id',
@@ -2337,10 +2503,13 @@ OPS = [{'name': 'slide_accounts',
   'method': 'PATCH',
   'path': '/v1/report/{report_id}',
   'cls': 'write',
-  'summary': 'Update report. Changes the fields given and keeps the rest. The schedule is changed through '
-             "`/v1/report/{report_id}/schedule`. The report's client is fixed when it is created and can't be changed. `client_id`, like "
-             'any other field not listed, is rejected with 400 `err_validation_error`. A change that alters nothing leaves `updated` as it '
-             'was. Required permission: `report:…',
+  'summary': 'Update report. Changes the fields given and keeps the rest. The '
+             'schedule is changed through `/v1/report/{report_id}/schedule`. '
+             "The report's client is fixed when it is created and can't be "
+             'changed. `client_id`, like any other field not listed, is '
+             'rejected with 400 `err_validation_error`. A change that alters '
+             'nothing leaves `updated` as it was. Required permission: '
+             '`report:…',
   'params': [{'py': 'report_id',
               'wire': 'report_id',
               'loc': 'path',
@@ -2352,14 +2521,16 @@ OPS = [{'name': 'slide_accounts',
               'desc': 'ID of a report'}],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: datasets, name, template_id, window (* = required)',
+           'desc': 'JSON object with fields: datasets, name, template_id, '
+                   'window (* = required)',
            'ct': 'application/json'},
   'oid': 'ReportUpdate'},
  {'name': 'slide_report_schedule_delete',
   'method': 'DELETE',
   'path': '/v1/report/{report_id}/schedule',
   'cls': 'high_risk',
-  'summary': "Delete report schedule. Removes the report's schedule. The report stays. Answers 404 `err_report_schedule_not_found` when "
+  'summary': "Delete report schedule. Removes the report's schedule. The "
+             'report stays. Answers 404 `err_report_schedule_not_found` when '
              'the report has no schedule. Required permission: `report:write`.',
   'params': [{'py': 'report_id',
               'wire': 'report_id',
@@ -2376,8 +2547,9 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/report/{report_id}/schedule',
   'cls': 'read',
-  'summary': 'Get report schedule. Gets when the report is sent and to whom. Answers 404 `err_report_schedule_not_found` when the report '
-             'has no schedule. Required permission: `report:read`.',
+  'summary': 'Get report schedule. Gets when the report is sent and to whom. '
+             'Answers 404 `err_report_schedule_not_found` when the report has '
+             'no schedule. Required permission: `report:read`.',
   'params': [{'py': 'report_id',
               'wire': 'report_id',
               'loc': 'path',
@@ -2393,10 +2565,13 @@ OPS = [{'name': 'slide_accounts',
   'method': 'PATCH',
   'path': '/v1/report/{report_id}/schedule',
   'cls': 'write',
-  'summary': 'Update report schedule. Changes the fields given and keeps the rest, for example `{"enabled": false}` to pause the schedule. '
-             'At least one field is required. Answers 404 `err_report_schedule_not_found` when the report has no schedule; create one with '
-             '`PUT`. The result must be a valid schedule, otherwise 400 `err_report_invalid`. A request that changes nothing leaves '
-             '`updated` as it…',
+  'summary': 'Update report schedule. Changes the fields given and keeps the '
+             'rest, for example `{"enabled": false}` to pause the schedule. At '
+             'least one field is required. Answers 404 '
+             '`err_report_schedule_not_found` when the report has no schedule; '
+             'create one with `PUT`. The result must be a valid schedule, '
+             'otherwise 400 `err_report_invalid`. A request that changes '
+             'nothing leaves `updated` as it…',
   'params': [{'py': 'report_id',
               'wire': 'report_id',
               'loc': 'path',
@@ -2408,7 +2583,8 @@ OPS = [{'name': 'slide_accounts',
               'desc': 'ID of a report'}],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: day_of_month, day_of_week, enabled, frequency, recipients, send_time, time_zone (* = '
+           'desc': 'JSON object with fields: day_of_month, day_of_week, '
+                   'enabled, frequency, recipients, send_time, time_zone (* = '
                    'required)',
            'ct': 'application/json'},
   'oid': 'ReportScheduleUpdate'},
@@ -2416,10 +2592,13 @@ OPS = [{'name': 'slide_accounts',
   'method': 'PUT',
   'path': '/v1/report/{report_id}/schedule',
   'cls': 'write',
-  'summary': "Set report schedule. Creates the report's schedule, or replaces it when it has one. Every field is required; to change only "
-             "some fields, use `PATCH`. Fails with 400 `err_report_invalid` when a field isn't valid (the error `details` carry the "
-             "validation message) and with 400 `err_report_recipient_refused` when a recipient can't receive the report. A request that "
-             'changes nothing…',
+  'summary': "Set report schedule. Creates the report's schedule, or replaces "
+             'it when it has one. Every field is required; to change only some '
+             'fields, use `PATCH`. Fails with 400 `err_report_invalid` when a '
+             "field isn't valid (the error `details` carry the validation "
+             'message) and with 400 `err_report_recipient_refused` when a '
+             "recipient can't receive the report. A request that changes "
+             'nothing…',
   'params': [{'py': 'report_id',
               'wire': 'report_id',
               'loc': 'path',
@@ -2431,18 +2610,21 @@ OPS = [{'name': 'slide_accounts',
               'desc': 'ID of a report'}],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: day_of_month, day_of_week, enabled*, frequency*, recipients*, send_time*, time_zone* (* = '
-                   'required)',
+           'desc': 'JSON object with fields: day_of_month, day_of_week, '
+                   'enabled*, frequency*, recipients*, send_time*, time_zone* '
+                   '(* = required)',
            'ct': 'application/json'},
   'oid': 'ReportScheduleSet'},
  {'name': 'slide_report_send',
   'method': 'POST',
   'path': '/v1/report/{report_id}/send',
   'cls': 'write',
-  'summary': 'Send report now. Emails the report now to the recipients of its schedule, the same as Send now in Slide Console. The '
-             "schedule's own timing is not changed. The send runs in the background; 202 means it was accepted, not delivered. A repeat "
-             'while a send is still running returns that same run instead of starting another. Errors: - 400 `err_report_no_recipients`: '
-             'the report has…',
+  'summary': 'Send report now. Emails the report now to the recipients of its '
+             "schedule, the same as Send now in Slide Console. The schedule's "
+             'own timing is not changed. The send runs in the background; 202 '
+             'means it was accepted, not delivered. A repeat while a send is '
+             'still running returns that same run instead of starting another. '
+             'Errors: - 400 `err_report_no_recipients`: the report has…',
   'params': [{'py': 'report_id',
               'wire': 'report_id',
               'loc': 'path',
@@ -2503,7 +2685,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter results to after a specific creation timestamp (RFC3339 format)'},
+              'desc': 'Filter results to after a specific creation timestamp '
+                      '(RFC3339 format)'},
              {'py': 'created_before',
               'wire': 'created_before',
               'loc': 'query',
@@ -2512,7 +2695,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter results to before a specific creation timestamp (RFC3339 format)'}],
+              'desc': 'Filter results to before a specific creation timestamp '
+                      '(RFC3339 format)'}],
   'body': None,
   'oid': 'FileRestores'},
  {'name': 'slide_file_restore_create',
@@ -2523,7 +2707,8 @@ OPS = [{'name': 'slide_accounts',
   'params': [],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: device_id*, passphrase, snapshot_id* (* = required)',
+           'desc': 'JSON object with fields: device_id*, passphrase, '
+                   'snapshot_id* (* = required)',
            'ct': 'application/json'},
   'oid': 'FileRestoreCreate'},
  {'name': 'slide_file_restore_delete',
@@ -2659,7 +2844,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter file restore pushes to before a specific start timestamp (RFC3339 format)'},
+              'desc': 'Filter file restore pushes to before a specific start '
+                      'timestamp (RFC3339 format)'},
              {'py': 'start_time_after',
               'wire': 'start_time_after',
               'loc': 'query',
@@ -2668,7 +2854,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter file restore pushes to after a specific start timestamp (RFC3339 format)'},
+              'desc': 'Filter file restore pushes to after a specific start '
+                      'timestamp (RFC3339 format)'},
              {'py': 'end_time_before',
               'wire': 'end_time_before',
               'loc': 'query',
@@ -2677,7 +2864,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter file restore pushes to before a specific end timestamp (RFC3339 format)'},
+              'desc': 'Filter file restore pushes to before a specific end '
+                      'timestamp (RFC3339 format)'},
              {'py': 'end_time_after',
               'wire': 'end_time_after',
               'loc': 'query',
@@ -2686,17 +2874,21 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter file restore pushes to after a specific end timestamp (RFC3339 format)'}],
+              'desc': 'Filter file restore pushes to after a specific end '
+                      'timestamp (RFC3339 format)'}],
   'body': None,
   'oid': 'FileRestorePushes'},
  {'name': 'slide_file_restore_push_create',
   'method': 'POST',
   'path': '/v1/restore/file/{file_restore_id}/push',
   'cls': 'high_risk',
-  'summary': 'Push a file to the protected system. Pushes a file from a file restore back to the protected system. `restore_location` '
-             'determines the destination: a `SlideRestore` folder (`recovery_folder`, the default, which requires `destination_folder`), '
-             "or the file's original folder (`in_place_append` or `in_place_overwrite`, which don't allow `destination_folder`). "
-             '`in_place_append` names the file with…',
+  'summary': 'Push a file to the protected system. Pushes a file from a file '
+             'restore back to the protected system. `restore_location` '
+             'determines the destination: a `SlideRestore` folder '
+             '(`recovery_folder`, the default, which requires '
+             "`destination_folder`), or the file's original folder "
+             "(`in_place_append` or `in_place_overwrite`, which don't allow "
+             '`destination_folder`). `in_place_append` names the file with…',
   'params': [{'py': 'file_restore_id',
               'wire': 'file_restore_id',
               'loc': 'path',
@@ -2708,14 +2900,16 @@ OPS = [{'name': 'slide_accounts',
               'desc': 'ID of a file restore'}],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: destination_folder, restore_location, source_file_path* (* = required)',
+           'desc': 'JSON object with fields: destination_folder, '
+                   'restore_location, source_file_path* (* = required)',
            'ct': 'application/json'},
   'oid': 'FileRestorePushCreate'},
  {'name': 'slide_file_restore_push_status',
   'method': 'GET',
   'path': '/v1/restore/file/{file_restore_id}/push/{file_restore_push_id}',
   'cls': 'restricted_read',
-  'summary': 'Get Status of push operation. Required permission: `file_restore:read`.',
+  'summary': 'Get Status of push operation. Required permission: '
+             '`file_restore:read`.',
   'params': [{'py': 'file_restore_id',
               'wire': 'file_restore_id',
               'loc': 'path',
@@ -2740,7 +2934,8 @@ OPS = [{'name': 'slide_accounts',
   'method': 'PATCH',
   'path': '/v1/restore/file/{file_restore_id}/push/{file_restore_push_id}',
   'cls': 'write',
-  'summary': 'Update a push operation. Required permission: `protected_system:write`.',
+  'summary': 'Update a push operation. Required permission: '
+             '`protected_system:write`.',
   'params': [{'py': 'file_restore_id',
               'wire': 'file_restore_id',
               'loc': 'path',
@@ -2759,7 +2954,10 @@ OPS = [{'name': 'slide_accounts',
               'enum': None,
               'csv': False,
               'desc': 'ID of a file restore push'}],
-  'body': {'kind': 'json', 'req': True, 'desc': 'JSON object with fields: state* (* = required)', 'ct': 'application/json'},
+  'body': {'kind': 'json',
+           'req': True,
+           'desc': 'JSON object with fields: state* (* = required)',
+           'ct': 'application/json'},
   'oid': 'FileRestorePushUpdate'},
  {'name': 'slide_images',
   'method': 'GET',
@@ -2810,7 +3008,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter results to after a specific creation timestamp (RFC3339 format)'},
+              'desc': 'Filter results to after a specific creation timestamp '
+                      '(RFC3339 format)'},
              {'py': 'created_before',
               'wire': 'created_before',
               'loc': 'query',
@@ -2819,7 +3018,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter results to before a specific creation timestamp (RFC3339 format)'}],
+              'desc': 'Filter results to before a specific creation timestamp '
+                      '(RFC3339 format)'}],
   'body': None,
   'oid': 'Images'},
  {'name': 'slide_image_create',
@@ -2830,8 +3030,9 @@ OPS = [{'name': 'slide_accounts',
   'params': [],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: boot_mods, device_id*, image_type*, iscsi, nfs, nfs_clients, passphrase, snapshot_id* (* = '
-                   'required)',
+           'desc': 'JSON object with fields: boot_mods, device_id*, '
+                   'image_type*, iscsi, nfs, nfs_clients, passphrase, '
+                   'snapshot_id* (* = required)',
            'ct': 'application/json'},
   'oid': 'ImageCreate'},
  {'name': 'slide_image_delete',
@@ -2882,7 +3083,8 @@ OPS = [{'name': 'slide_accounts',
               'desc': 'ID of an image export'}],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: iscsi, nfs, nfs_clients (* = required)',
+           'desc': 'JSON object with fields: iscsi, nfs, nfs_clients (* = '
+                   'required)',
            'ct': 'application/json'},
   'oid': 'ImageUpdate'},
  {'name': 'slide_image_browse',
@@ -2968,7 +3170,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter results to after a specific creation timestamp (RFC3339 format)'},
+              'desc': 'Filter results to after a specific creation timestamp '
+                      '(RFC3339 format)'},
              {'py': 'created_before',
               'wire': 'created_before',
               'loc': 'query',
@@ -2977,7 +3180,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter results to before a specific creation timestamp (RFC3339 format)'}],
+              'desc': 'Filter results to before a specific creation timestamp '
+                      '(RFC3339 format)'}],
   'body': None,
   'oid': 'Virts'},
  {'name': 'slide_virt_create',
@@ -2988,8 +3192,10 @@ OPS = [{'name': 'slide_accounts',
   'params': [],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: boot_mods, cpu_count, device_id*, disk_bus, force_boot_menu, memory_in_mb, network_model, '
-                   'network_source, network_type, passphrase, purpose, snapshot_id*, vnc_enabled (* = required)',
+           'desc': 'JSON object with fields: boot_mods, cpu_count, device_id*, '
+                   'disk_bus, force_boot_menu, memory_in_mb, network_model, '
+                   'network_source, network_type, passphrase, purpose, '
+                   'snapshot_id*, vnc_enabled (* = required)',
            'ct': 'application/json'},
   'oid': 'VirtCreate'},
  {'name': 'slide_virt_delete',
@@ -3040,15 +3246,18 @@ OPS = [{'name': 'slide_accounts',
               'desc': 'ID of a virtual machine'}],
   'body': {'kind': 'json',
            'req': True,
-           'desc': 'JSON object with fields: cpu_count, expires_at, force_boot_menu, memory_in_mb, network_model, network_source, '
-                   'network_type, purpose, state, vnc_enabled (* = required)',
+           'desc': 'JSON object with fields: cpu_count, expires_at, '
+                   'force_boot_menu, memory_in_mb, network_model, '
+                   'network_source, network_type, purpose, state, vnc_enabled '
+                   '(* = required)',
            'ct': 'application/json'},
   'oid': 'VirtUpdate'},
  {'name': 'slide_tenant_applications',
   'method': 'GET',
   'path': '/v1/saas/application',
   'cls': 'restricted_read',
-  'summary': 'List SaaS applications. Required permission: `saas_application:read`.',
+  'summary': 'List SaaS applications. Required permission: '
+             '`saas_application:read`.',
   'params': [{'py': 'tenant_id',
               'wire': 'tenant_id',
               'loc': 'query',
@@ -3082,9 +3291,16 @@ OPS = [{'name': 'slide_accounts',
               'req': False,
               'type': 'string',
               'item': None,
-              'enum': ['created_at', 'type', 'status', 'resource_display_name', 'tenant_display_name', 'last_backup_at', 'application_id'],
+              'enum': ['created_at',
+                       'type',
+                       'status',
+                       'resource_display_name',
+                       'tenant_display_name',
+                       'last_backup_at',
+                       'application_id'],
               'csv': False,
-              'desc': 'Field to sort by. With `sort_asc` false, its default, `created_at` lists newest first.'},
+              'desc': 'Field to sort by. With `sort_asc` false, its default, '
+                      '`created_at` lists newest first.'},
              {'py': 'sort_asc',
               'wire': 'sort_asc',
               'loc': 'query',
@@ -3118,7 +3334,11 @@ OPS = [{'name': 'slide_accounts',
               'req': False,
               'type': 'string',
               'item': None,
-              'enum': ['protected', 'unprotected', 'paused', 'archived', 'not_provisioned'],
+              'enum': ['protected',
+                       'unprotected',
+                       'paused',
+                       'archived',
+                       'not_provisioned'],
               'csv': False,
               'desc': 'Only applications in this status.'}],
   'body': None,
@@ -3127,7 +3347,8 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/saas/application/{application_id}',
   'cls': 'restricted_read',
-  'summary': 'Get a SaaS application. Required permission: `saas_application:read`.',
+  'summary': 'Get a SaaS application. Required permission: '
+             '`saas_application:read`.',
   'params': [{'py': 'application_id',
               'wire': 'application_id',
               'loc': 'path',
@@ -3143,10 +3364,13 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/saas/asset',
   'cls': 'restricted_read',
-  'summary': "List SaaS asset versions. Lists one level of an application's backed-up assets at a recovery point, a page at a time. "
-             'Folders and other undated items come first, then the rest, newest first. The first page starts at the top of the listing, or '
-             'at `anchor_asset_version_id` when given. An anchored listing starts at the anchor and continues past it; it never returns '
-             'the rows ahead of th…',
+  'summary': "List SaaS asset versions. Lists one level of an application's "
+             'backed-up assets at a recovery point, a page at a time. Folders '
+             'and other undated items come first, then the rest, newest first. '
+             'The first page starts at the top of the listing, or at '
+             '`anchor_asset_version_id` when given. An anchored listing starts '
+             'at the anchor and continues past it; it never returns the rows '
+             'ahead of th…',
   'params': [{'py': 'application_id',
               'wire': 'application_id',
               'loc': 'query',
@@ -3191,8 +3415,10 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Not supported. Browse pages by cursor; a request carrying offset answers 400 '
-                      "`err_saas_browse_offset_not_supported`, or `err_validation_error` when the value isn't a uint32."},
+              'desc': 'Not supported. Browse pages by cursor; a request '
+                      'carrying offset answers 400 '
+                      '`err_saas_browse_offset_not_supported`, or '
+                      "`err_validation_error` when the value isn't a uint32."},
              {'py': 'cursor',
               'wire': 'cursor',
               'loc': 'query',
@@ -3201,8 +3427,10 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Opaque. The `next_cursor` of the previous page of this same listing. It continues by position, and any other '
-                      'listing refuses it. Not with `anchor_asset_version_id`.'},
+              'desc': 'Opaque. The `next_cursor` of the previous page of this '
+                      'same listing. It continues by position, and any other '
+                      'listing refuses it. Not with '
+                      '`anchor_asset_version_id`.'},
              {'py': 'anchor_asset_version_id',
               'wire': 'anchor_asset_version_id',
               'loc': 'query',
@@ -3211,7 +3439,9 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'A row of this listing to return first; the following pages continue from it via `next_cursor`. Not with `cursor`.'},
+              'desc': 'A row of this listing to return first; the following '
+                      'pages continue from it via `next_cursor`. Not with '
+                      '`cursor`.'},
              {'py': 'parent_asset_version_id',
               'wire': 'parent_asset_version_id',
               'loc': 'query',
@@ -3220,8 +3450,10 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': "The asset version to list under. Absent at the application's root, which for an Entra application holds its "
-                      'directory objects (users, groups, roles, applications, devices and Conditional Access polic…'},
+              'desc': 'The asset version to list under. Absent at the '
+                      "application's root, which for an Entra application "
+                      'holds its directory objects (users, groups, roles, '
+                      'applications, devices and Conditional Access polic…'},
              {'py': 'asset_types',
               'wire': 'asset_types',
               'loc': 'query',
@@ -3230,27 +3462,33 @@ OPS = [{'name': 'slide_accounts',
               'item': 'string',
               'enum': None,
               'csv': False,
-              'desc': "Only these asset types at the application's top level, such as `entra_user` for an Entra application's users or "
-                      "`mail_folder` for an Exchange application's mail folders. The values are the `asset_typ…"}],
+              'desc': "Only these asset types at the application's top level, "
+                      "such as `entra_user` for an Entra application's users "
+                      "or `mail_folder` for an Exchange application's mail "
+                      'folders. The values are the `asset_typ…'}],
   'body': None,
   'oid': 'SnapshotAssets'},
  {'name': 'slide_asset_version_search',
   'method': 'POST',
   'path': '/v1/saas/asset/search',
   'cls': 'restricted_read',
-  'summary': 'Search SaaS asset versions. Required permission: `saas_application:read`.',
+  'summary': 'Search SaaS asset versions. Required permission: '
+             '`saas_application:read`.',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: application_ids, application_types, asset_types, pagination, query, snapshot_after, '
-                   'snapshot_before, snapshot_id, tenant_id* (* = required)',
+           'desc': 'JSON object with fields: application_ids, '
+                   'application_types, asset_types, pagination, query, '
+                   'snapshot_after, snapshot_before, snapshot_id, tenant_id* '
+                   '(* = required)',
            'ct': 'application/json'},
   'oid': 'AssetVersionSearch'},
  {'name': 'slide_asset_version_by_id',
   'method': 'GET',
   'path': '/v1/saas/asset/{asset_version_id}',
   'cls': 'restricted_read',
-  'summary': 'Get a SaaS asset version. Required permission: `saas_application:read`.',
+  'summary': 'Get a SaaS asset version. Required permission: '
+             '`saas_application:read`.',
   'params': [{'py': 'asset_version_id',
               'wire': 'asset_version_id',
               'loc': 'path',
@@ -3275,7 +3513,8 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/saas/asset/{asset_version_id}/history',
   'cls': 'restricted_read',
-  'summary': 'List version history for a SaaS asset. Required permission: `saas_application:read`.',
+  'summary': 'List version history for a SaaS asset. Required permission: '
+             '`saas_application:read`.',
   'params': [{'py': 'asset_version_id',
               'wire': 'asset_version_id',
               'loc': 'path',
@@ -3318,8 +3557,9 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/saas/backup',
   'cls': 'restricted_read',
-  'summary': 'List SaaS backups. Lists backups, scheduled and on-demand, newest first. Filters narrow the list together. Backup history is '
-             'kept for 30 days. Required permission: `saas_resource:read`.',
+  'summary': 'List SaaS backups. Lists backups, scheduled and on-demand, '
+             'newest first. Filters narrow the list together. Backup history '
+             'is kept for 30 days. Required permission: `saas_resource:read`.',
   'params': [{'py': 'offset',
               'wire': 'offset',
               'loc': 'query',
@@ -3355,8 +3595,10 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': "Only backups of the applications currently on this resource. An unknown or removed resource, one the token can't "
-                      'reach, or one outside `tenant_id` when both are set, answers 404 `err_entity_not_found…'},
+              'desc': 'Only backups of the applications currently on this '
+                      'resource. An unknown or removed resource, one the token '
+                      "can't reach, or one outside `tenant_id` when both are "
+                      'set, answers 404 `err_entity_not_found…'},
              {'py': 'application_id',
               'wire': 'application_id',
               'loc': 'query',
@@ -3372,18 +3614,25 @@ OPS = [{'name': 'slide_accounts',
   'method': 'POST',
   'path': '/v1/saas/backup',
   'cls': 'write',
-  'summary': 'Back up a SaaS resource now. Starts an on-demand backup of the resource: one backup for each of its applications that can be '
-             'backed up now. Only applications whose `status` is `protected` are backed up, so paused, unprotected, archived and '
-             'not-provisioned applications are left out, as are application types not available for backup on the account. A protected '
+  'summary': 'Back up a SaaS resource now. Starts an on-demand backup of the '
+             'resource: one backup for each of its applications that can be '
+             'backed up now. Only applications whose `status` is `protected` '
+             'are backed up, so paused, unprotected, archived and '
+             'not-provisioned applications are left out, as are application '
+             'types not available for backup on the account. A protected '
              'application that is already…',
   'params': [],
-  'body': {'kind': 'json', 'req': True, 'desc': 'JSON object with fields: resource_id* (* = required)', 'ct': 'application/json'},
+  'body': {'kind': 'json',
+           'req': True,
+           'desc': 'JSON object with fields: resource_id* (* = required)',
+           'ct': 'application/json'},
   'oid': 'SaasBackupCreate'},
  {'name': 'slide_saas_backup_by_id',
   'method': 'GET',
   'path': '/v1/saas/backup/{backup_id}',
   'cls': 'restricted_read',
-  'summary': 'Get a SaaS backup. Backup history is kept for 30 days. Required permission: `saas_resource:read`.',
+  'summary': 'Get a SaaS backup. Backup history is kept for 30 days. Required '
+             'permission: `saas_resource:read`.',
   'params': [{'py': 'backup_id',
               'wire': 'backup_id',
               'loc': 'path',
@@ -3399,10 +3648,13 @@ OPS = [{'name': 'slide_accounts',
   'method': 'POST',
   'path': '/v1/saas/backup/{backup_id}/cancel',
   'cls': 'write',
-  'summary': "Cancel a SaaS backup. Cancels an active backup and returns it. A backup that's already cancelled, such as one a retried "
-             'cancel already stopped, is returned as it is. A backup that already completed or failed is rejected with 400 '
-             '`err_saas_not_active`. Cancelling stops this run only, and data it already backed up is kept. A scheduled backup that is '
-             'still due starts again shortly,…',
+  'summary': 'Cancel a SaaS backup. Cancels an active backup and returns it. A '
+             "backup that's already cancelled, such as one a retried cancel "
+             'already stopped, is returned as it is. A backup that already '
+             'completed or failed is rejected with 400 `err_saas_not_active`. '
+             'Cancelling stops this run only, and data it already backed up is '
+             'kept. A scheduled backup that is still due starts again '
+             'shortly,…',
   'params': [{'py': 'backup_id',
               'wire': 'backup_id',
               'loc': 'path',
@@ -3418,7 +3670,8 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/saas/discovery',
   'cls': 'read',
-  'summary': 'List SaaS discoveries. Lists discoveries, scheduled and on-demand, newest first. Discovery history is kept for 30 days. '
+  'summary': 'List SaaS discoveries. Lists discoveries, scheduled and '
+             'on-demand, newest first. Discovery history is kept for 30 days. '
              'Required permission: `saas_tenant:read`.',
   'params': [{'py': 'offset',
               'wire': 'offset',
@@ -3453,18 +3706,25 @@ OPS = [{'name': 'slide_accounts',
   'method': 'POST',
   'path': '/v1/saas/discovery',
   'cls': 'write',
-  'summary': 'Discover a SaaS tenant now. Starts an on-demand discovery, which scans the tenant for resources and applications added to or '
-             'removed from the source. A tenant that is already discovering returns that discovery with `already_active: true` instead of '
-             "starting another. A tenant that isn't protected (created, connected, paused, disconnected or suspended) is rejected with 400 "
-             '`err_saas_ten…',
+  'summary': 'Discover a SaaS tenant now. Starts an on-demand discovery, which '
+             'scans the tenant for resources and applications added to or '
+             'removed from the source. A tenant that is already discovering '
+             'returns that discovery with `already_active: true` instead of '
+             "starting another. A tenant that isn't protected (created, "
+             'connected, paused, disconnected or suspended) is rejected with '
+             '400 `err_saas_ten…',
   'params': [],
-  'body': {'kind': 'json', 'req': True, 'desc': 'JSON object with fields: tenant_id* (* = required)', 'ct': 'application/json'},
+  'body': {'kind': 'json',
+           'req': True,
+           'desc': 'JSON object with fields: tenant_id* (* = required)',
+           'ct': 'application/json'},
   'oid': 'SaasDiscoveryCreate'},
  {'name': 'slide_saas_discovery_by_id',
   'method': 'GET',
   'path': '/v1/saas/discovery/{discovery_id}',
   'cls': 'read',
-  'summary': 'Get a SaaS discovery. Discovery history is kept for 30 days. Required permission: `saas_tenant:read`.',
+  'summary': 'Get a SaaS discovery. Discovery history is kept for 30 days. '
+             'Required permission: `saas_tenant:read`.',
   'params': [{'py': 'discovery_id',
               'wire': 'discovery_id',
               'loc': 'path',
@@ -3480,9 +3740,12 @@ OPS = [{'name': 'slide_accounts',
   'method': 'POST',
   'path': '/v1/saas/discovery/{discovery_id}/cancel',
   'cls': 'write',
-  'summary': "Cancel a SaaS discovery. Cancels an active discovery and returns it. A discovery that's already cancelled, such as one a "
-             'retried cancel already stopped, is returned as it is. A discovery that already completed or failed is rejected with 400 '
-             '`err_saas_not_active`. Cancelling stops this run only: a scheduled discovery that is still due starts again shortly, at '
+  'summary': 'Cancel a SaaS discovery. Cancels an active discovery and returns '
+             "it. A discovery that's already cancelled, such as one a retried "
+             'cancel already stopped, is returned as it is. A discovery that '
+             'already completed or failed is rejected with 400 '
+             '`err_saas_not_active`. Cancelling stops this run only: a '
+             'scheduled discovery that is still due starts again shortly, at '
              "Slide's next scheduling…",
   'params': [{'py': 'discovery_id',
               'wire': 'discovery_id',
@@ -3533,9 +3796,16 @@ OPS = [{'name': 'slide_accounts',
               'req': False,
               'type': 'string',
               'item': None,
-              'enum': ['created_at', 'display_name', 'last_seen_at', 'resource_type', 'status', 'tenant_display_name', 'resource_id'],
+              'enum': ['created_at',
+                       'display_name',
+                       'last_seen_at',
+                       'resource_type',
+                       'status',
+                       'tenant_display_name',
+                       'resource_id'],
               'csv': False,
-              'desc': 'Field to sort by. With `sort_asc` false, its default, `created_at` lists newest first.'},
+              'desc': 'Field to sort by. With `sort_asc` false, its default, '
+                      '`created_at` lists newest first.'},
              {'py': 'sort_asc',
               'wire': 'sort_asc',
               'loc': 'query',
@@ -3551,7 +3821,12 @@ OPS = [{'name': 'slide_accounts',
               'req': False,
               'type': 'string',
               'item': None,
-              'enum': ['user', 'shared_mailbox', 'group', 'site', 'team', 'entra'],
+              'enum': ['user',
+                       'shared_mailbox',
+                       'group',
+                       'site',
+                       'team',
+                       'entra'],
               'csv': False,
               'desc': "A SaaS resource's type."},
              {'py': 'status',
@@ -3585,9 +3860,12 @@ OPS = [{'name': 'slide_accounts',
   'method': 'PATCH',
   'path': '/v1/saas/resource/{resource_id}',
   'cls': 'write',
-  'summary': "Update a SaaS resource's protection status. Protects, pauses or resumes backups of a resource. Unprotecting a resource is "
-             'Console-only, because discovery deletes an unprotected resource that disappears from the source instead of archiving it. A '
-             "resource in a paused tenant isn't backed up on schedule, whatever its own status, until the tenant is resumed, and `POST "
+  'summary': "Update a SaaS resource's protection status. Protects, pauses or "
+             'resumes backups of a resource. Unprotecting a resource is '
+             'Console-only, because discovery deletes an unprotected resource '
+             'that disappears from the source instead of archiving it. A '
+             "resource in a paused tenant isn't backed up on schedule, "
+             'whatever its own status, until the tenant is resumed, and `POST '
              '/v1/saas/backup` is rejected with 400…',
   'params': [{'py': 'resource_id',
               'wire': 'resource_id',
@@ -3598,13 +3876,18 @@ OPS = [{'name': 'slide_accounts',
               'enum': None,
               'csv': False,
               'desc': 'ID of a SaaS resource'}],
-  'body': {'kind': 'json', 'req': False, 'desc': 'JSON object with fields: paused_until, status (* = required)', 'ct': 'application/json'},
+  'body': {'kind': 'json',
+           'req': False,
+           'desc': 'JSON object with fields: paused_until, status (* = '
+                   'required)',
+           'ct': 'application/json'},
   'oid': 'ResourceUpdate'},
  {'name': 'slide_saas_restores',
   'method': 'GET',
   'path': '/v1/saas/restore',
   'cls': 'restricted_read',
-  'summary': 'List SaaS restores. Lists restores, newest first. Required permission: `saas_restore:read`.',
+  'summary': 'List SaaS restores. Lists restores, newest first. Required '
+             'permission: `saas_restore:read`.',
   'params': [{'py': 'tenant_id',
               'wire': 'tenant_id',
               'loc': 'query',
@@ -3647,35 +3930,48 @@ OPS = [{'name': 'slide_accounts',
   'method': 'POST',
   'path': '/v1/saas/restore/cloud',
   'cls': 'high_risk',
-  'summary': 'Restore SaaS data back into a target resource. Writes the selected backup data back into a live SaaS resource. '
-             '`payload.restore_location` decides where each file lands and is required. WARNING: `in_place_overwrite` is DESTRUCTIVE. It '
-             'writes each file at its original path, permanently replacing the live customer file. This cannot be undone. Use '
-             '`recovery_folder` or `in_place_append` when the live data mu…',
+  'summary': 'Restore SaaS data back into a target resource. Writes the '
+             'selected backup data back into a live SaaS resource. '
+             '`payload.restore_location` decides where each file lands and is '
+             'required. WARNING: `in_place_overwrite` is DESTRUCTIVE. It '
+             'writes each file at its original path, permanently replacing the '
+             'live customer file. This cannot be undone. Use `recovery_folder` '
+             'or `in_place_append` when the live data mu…',
   'params': [],
-  'body': {'kind': 'json', 'req': True, 'desc': 'JSON object with fields: payload* (* = required)', 'ct': 'application/json'},
+  'body': {'kind': 'json',
+           'req': True,
+           'desc': 'JSON object with fields: payload* (* = required)',
+           'ct': 'application/json'},
   'oid': 'SaasRestoreCloudCreate'},
  {'name': 'slide_saas_restore_link_create',
   'method': 'POST',
   'path': '/v1/saas/restore/link',
   'cls': 'high_risk',
-  'summary': 'Create a SaaS restore download link. A tenant that has restored an unusually high volume of data in the last 24 hours has '
-             "its restores paused: the request is rejected with 429 `err_saas_restore_volume_paused`. The error's details name the time "
-             'restores resume and `Retry-After` carries the wait in seconds. Download links created earlier also stop downloading until '
-             'then. Required permission: `sa…',
+  'summary': 'Create a SaaS restore download link. A tenant that has restored '
+             'an unusually high volume of data in the last 24 hours has its '
+             'restores paused: the request is rejected with 429 '
+             "`err_saas_restore_volume_paused`. The error's details name the "
+             'time restores resume and `Retry-After` carries the wait in '
+             'seconds. Download links created earlier also stop downloading '
+             'until then. Required permission: `sa…',
   'params': [],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: custom_message, max_redemptions, mode*, payload*, ttl_seconds* (* = required)',
+           'desc': 'JSON object with fields: custom_message, max_redemptions, '
+                   'mode*, payload*, ttl_seconds* (* = required)',
            'ct': 'application/json'},
   'oid': 'SaasRestoreLinkCreate'},
  {'name': 'slide_saas_restore_cancel',
   'method': 'POST',
   'path': '/v1/saas/restore/{restore_id}/cancel',
   'cls': 'write',
-  'summary': "Cancel a SaaS cloud restore. Cancels an active cloud restore. A restore that's already cancelled, such as one a retried "
-             'cancel already stopped, answers 204 too. A download link has nothing to cancel and is rejected with 400 '
-             '`err_saas_restore_not_cancelable`; a restore that already completed or failed, or is too old to cancel, is rejected with 400 '
-             '`err_saas_not_active`. The restore stop…',
+  'summary': 'Cancel a SaaS cloud restore. Cancels an active cloud restore. A '
+             "restore that's already cancelled, such as one a retried cancel "
+             'already stopped, answers 204 too. A download link has nothing to '
+             'cancel and is rejected with 400 '
+             '`err_saas_restore_not_cancelable`; a restore that already '
+             'completed or failed, or is too old to cancel, is rejected with '
+             '400 `err_saas_not_active`. The restore stop…',
   'params': [{'py': 'restore_id',
               'wire': 'restore_id',
               'loc': 'path',
@@ -3691,8 +3987,10 @@ OPS = [{'name': 'slide_accounts',
   'method': 'PATCH',
   'path': '/v1/saas/restore/{restore_id}/expiry',
   'cls': 'write',
-  'summary': "Set a SaaS restore's expiry. Moves a share link's expiry. A cloud restore, a direct download or an expired link is rejected "
-             'with 400 `err_saas_restore_not_modifiable`; once Slide removes an expired link, shortly after it expires, it answers 404. '
+  'summary': "Set a SaaS restore's expiry. Moves a share link's expiry. A "
+             'cloud restore, a direct download or an expired link is rejected '
+             'with 400 `err_saas_restore_not_modifiable`; once Slide removes '
+             'an expired link, shortly after it expires, it answers 404. '
              'Required permission: `saas_restore:change`.',
   'params': [{'py': 'restore_id',
               'wire': 'restore_id',
@@ -3703,15 +4001,21 @@ OPS = [{'name': 'slide_accounts',
               'enum': None,
               'csv': False,
               'desc': 'ID of a SaaS restore'}],
-  'body': {'kind': 'json', 'req': False, 'desc': 'JSON object with fields: new_ttl_seconds* (* = required)', 'ct': 'application/json'},
+  'body': {'kind': 'json',
+           'req': False,
+           'desc': 'JSON object with fields: new_ttl_seconds* (* = required)',
+           'ct': 'application/json'},
   'oid': 'SaasRestoreSetExpiry'},
  {'name': 'slide_saas_restore_set_limit',
   'method': 'PATCH',
   'path': '/v1/saas/restore/{restore_id}/limit',
   'cls': 'write',
-  'summary': "Set or remove a SaaS restore's redemption limit. Sets or removes a share link's redemption limit. A cloud restore, a direct "
-             'download or an expired link is rejected with 400 `err_saas_restore_not_modifiable`; once Slide removes an expired link, '
-             'shortly after it expires, it answers 404. Required permission: `saas_restore:change`.',
+  'summary': "Set or remove a SaaS restore's redemption limit. Sets or removes "
+             "a share link's redemption limit. A cloud restore, a direct "
+             'download or an expired link is rejected with 400 '
+             '`err_saas_restore_not_modifiable`; once Slide removes an expired '
+             'link, shortly after it expires, it answers 404. Required '
+             'permission: `saas_restore:change`.',
   'params': [{'py': 'restore_id',
               'wire': 'restore_id',
               'loc': 'path',
@@ -3721,14 +4025,19 @@ OPS = [{'name': 'slide_accounts',
               'enum': None,
               'csv': False,
               'desc': 'ID of a SaaS restore'}],
-  'body': {'kind': 'json', 'req': False, 'desc': 'JSON object with fields: max_redemptions (* = required)', 'ct': 'application/json'},
+  'body': {'kind': 'json',
+           'req': False,
+           'desc': 'JSON object with fields: max_redemptions (* = required)',
+           'ct': 'application/json'},
   'oid': 'SaasRestoreSetLimit'},
  {'name': 'slide_saas_restore_revive',
   'method': 'POST',
   'path': '/v1/saas/restore/{restore_id}/revive',
   'cls': 'high_risk',
-  'summary': "Revive a revoked SaaS restore. Clears a share link's revocation. An expired link can't be revived and is rejected with 400 "
-             '`err_saas_restore_not_modifiable`; once Slide removes it, shortly after it expires, it answers 404. Required permission: '
+  'summary': "Revive a revoked SaaS restore. Clears a share link's revocation. "
+             "An expired link can't be revived and is rejected with 400 "
+             '`err_saas_restore_not_modifiable`; once Slide removes it, '
+             'shortly after it expires, it answers 404. Required permission: '
              '`saas_restore:revive`.',
   'params': [{'py': 'restore_id',
               'wire': 'restore_id',
@@ -3745,7 +4054,8 @@ OPS = [{'name': 'slide_accounts',
   'method': 'POST',
   'path': '/v1/saas/restore/{restore_id}/revoke',
   'cls': 'write',
-  'summary': 'Revoke a SaaS restore. Required permission: `saas_restore:revoke`.',
+  'summary': 'Revoke a SaaS restore. Required permission: '
+             '`saas_restore:revoke`.',
   'params': [{'py': 'restore_id',
               'wire': 'restore_id',
               'loc': 'path',
@@ -3761,7 +4071,8 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/saas/restore/{restore_id}/selection',
   'cls': 'restricted_read',
-  'summary': "Get a SaaS restore's selection detail. Required permission: `saas_restore:read`.",
+  'summary': "Get a SaaS restore's selection detail. Required permission: "
+             '`saas_restore:read`.',
   'params': [{'py': 'restore_id',
               'wire': 'restore_id',
               'loc': 'path',
@@ -3777,9 +4088,12 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/saas/snapshot',
   'cls': 'read',
-  'summary': "List SaaS snapshots. Set `application_id`, `resource_id`, or both. `resource_id` lists snapshots across the resource's "
-             'current applications, and each snapshot names the application it belongs to. A resource removed from the tenant answers 404; '
-             'list its snapshots by `application_id`. Required permission: `saas_application:read`.',
+  'summary': 'List SaaS snapshots. Set `application_id`, `resource_id`, or '
+             "both. `resource_id` lists snapshots across the resource's "
+             'current applications, and each snapshot names the application it '
+             'belongs to. A resource removed from the tenant answers 404; list '
+             'its snapshots by `application_id`. Required permission: '
+             '`saas_application:read`.',
   'params': [{'py': 'tenant_id',
               'wire': 'tenant_id',
               'loc': 'query',
@@ -3858,7 +4172,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': ['created_at', 'display_name', 'tenant_id'],
               'csv': False,
-              'desc': 'Field to sort by. With `sort_asc` false, its default, `created_at` lists newest first.'},
+              'desc': 'Field to sort by. With `sort_asc` false, its default, '
+                      '`created_at` lists newest first.'},
              {'py': 'sort_asc',
               'wire': 'sort_asc',
               'loc': 'query',
@@ -3874,7 +4189,12 @@ OPS = [{'name': 'slide_accounts',
               'req': False,
               'type': 'string',
               'item': None,
-              'enum': ['created', 'connected', 'protected', 'paused', 'disconnected', 'suspended'],
+              'enum': ['created',
+                       'connected',
+                       'protected',
+                       'paused',
+                       'disconnected',
+                       'suspended'],
               'csv': False,
               'desc': 'Only tenants in this status.'},
              {'py': 'platform',
@@ -3917,10 +4237,13 @@ OPS = [{'name': 'slide_accounts',
   'method': 'PATCH',
   'path': '/v1/saas/tenant/{tenant_id}',
   'cls': 'write',
-  'summary': "Update a SaaS tenant. Changes a tenant's display name, client, auto-protection, backup schedule and timezone, and pauses or "
-             "resumes its protection (scheduled backups of every resource, and discovery) with `status` and `paused_until`. While it's "
-             'paused, on-demand backups and discoveries are rejected with 400 `err_saas_tenant_not_protected`. Retention, consent email '
-             'and managed ty…',
+  'summary': "Update a SaaS tenant. Changes a tenant's display name, client, "
+             'auto-protection, backup schedule and timezone, and pauses or '
+             'resumes its protection (scheduled backups of every resource, and '
+             "discovery) with `status` and `paused_until`. While it's paused, "
+             'on-demand backups and discoveries are rejected with 400 '
+             '`err_saas_tenant_not_protected`. Retention, consent email and '
+             'managed ty…',
   'params': [{'py': 'tenant_id',
               'wire': 'tenant_id',
               'loc': 'path',
@@ -3932,8 +4255,9 @@ OPS = [{'name': 'slide_accounts',
               'desc': 'ID of a SaaS tenant'}],
   'body': {'kind': 'json',
            'req': False,
-           'desc': 'JSON object with fields: auto_protection_enabled, backup_schedule, client_id, display_name, paused_until, status, '
-                   'timezone (* = required)',
+           'desc': 'JSON object with fields: auto_protection_enabled, '
+                   'backup_schedule, client_id, display_name, paused_until, '
+                   'status, timezone (* = required)',
            'ct': 'application/json'},
   'oid': 'TenantUpdate'},
  {'name': 'slide_snapshots',
@@ -3991,7 +4315,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter snapshots created after a specific backup start time (RFC3339 format)'},
+              'desc': 'Filter snapshots created after a specific backup start '
+                      'time (RFC3339 format)'},
              {'py': 'backup_started_before',
               'wire': 'backup_started_before',
               'loc': 'query',
@@ -4000,7 +4325,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter snapshots created before a specific backup start time (RFC3339 format)'},
+              'desc': 'Filter snapshots created before a specific backup start '
+                      'time (RFC3339 format)'},
              {'py': 'backup_ended_after',
               'wire': 'backup_ended_after',
               'loc': 'query',
@@ -4009,7 +4335,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter snapshots completed after a specific backup end time (RFC3339 format)'},
+              'desc': 'Filter snapshots completed after a specific backup end '
+                      'time (RFC3339 format)'},
              {'py': 'backup_ended_before',
               'wire': 'backup_ended_before',
               'loc': 'query',
@@ -4018,7 +4345,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter snapshots completed before a specific backup end time (RFC3339 format)'},
+              'desc': 'Filter snapshots completed before a specific backup end '
+                      'time (RFC3339 format)'},
              {'py': 'sort_by',
               'wire': 'sort_by',
               'loc': 'query',
@@ -4059,7 +4387,8 @@ OPS = [{'name': 'slide_accounts',
   'method': 'GET',
   'path': '/v1/snapshot/{snapshot_id}/service-verification',
   'cls': 'restricted_read',
-  'summary': 'Get service verification results for a snapshot. Required permission: `snapshot:read`.',
+  'summary': 'Get service verification results for a snapshot. Required '
+             'permission: `snapshot:read`.',
   'params': [{'py': 'snapshot_id',
               'wire': 'snapshot_id',
               'loc': 'path',
@@ -4120,7 +4449,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter results to after a specific creation timestamp (RFC3339 format)'},
+              'desc': 'Filter results to after a specific creation timestamp '
+                      '(RFC3339 format)'},
              {'py': 'created_before',
               'wire': 'created_before',
               'loc': 'query',
@@ -4129,7 +4459,8 @@ OPS = [{'name': 'slide_accounts',
               'item': None,
               'enum': None,
               'csv': False,
-              'desc': 'Filter results to before a specific creation timestamp (RFC3339 format)'}],
+              'desc': 'Filter results to before a specific creation timestamp '
+                      '(RFC3339 format)'}],
   'body': None,
   'oid': 'Users'},
  {'name': 'slide_user_by_id',
@@ -4163,4 +4494,304 @@ OPS = [{'name': 'slide_accounts',
               'csv': False,
               'desc': 'ID of a user'}],
   'body': None,
-  'oid': 'UserAvatarByID'}]
+  'oid': 'UserAvatarByID'},
+ {'name': 'slide_agent_storage_history',
+  'method': 'GET',
+  'path': '/v1/agent/{agent_id}/storage-history',
+  'cls': 'read',
+  'summary': 'Get agent storage history. Returns hourly samples of the storage '
+             'an agent uses, oldest first, for up to the last 90 days. By '
+             'default the samples are from the device the agent backs up to. '
+             "Use `location=cloud` for the agent's copy in the cloud. Required "
+             'permission: `agent:read`.',
+  'params': [{'py': 'agent_id',
+              'wire': 'agent_id',
+              'loc': 'path',
+              'req': True,
+              'type': 'string',
+              'item': None,
+              'enum': None,
+              'csv': False,
+              'desc': 'ID of an agent'},
+             {'py': 'location',
+              'wire': 'location',
+              'loc': 'query',
+              'req': False,
+              'type': 'string',
+              'item': None,
+              'enum': ['local', 'cloud'],
+              'csv': False,
+              'desc': "Where the agent's storage is measured"}],
+  'body': None,
+  'oid': 'AgentStorageHistory'},
+ {'name': 'slide_device_storage_history',
+  'method': 'GET',
+  'path': '/v1/device/{device_id}/storage-history',
+  'cls': 'read',
+  'summary': "Get device storage history. Returns hourly samples of a device's "
+             'storage, oldest first, for up to the last 90 days. Use it to '
+             'chart storage growth or estimate when a device will fill. '
+             'Required permission: `device:read`.',
+  'params': [{'py': 'device_id',
+              'wire': 'device_id',
+              'loc': 'path',
+              'req': True,
+              'type': 'string',
+              'item': None,
+              'enum': None,
+              'csv': False,
+              'desc': 'ID of a device'}],
+  'body': None,
+  'oid': 'DeviceStorageHistory'},
+ {'name': 'slide_replications',
+  'method': 'GET',
+  'path': '/v1/replication',
+  'cls': 'read',
+  'summary': 'List replications. Returns a paginated list of replications. A '
+             'replication is one attempt to copy a snapshot from a device to '
+             'the cloud. Use it to check that offsite copies are current, and '
+             'to find failed copies. Required permission: `replicate:read`.',
+  'params': [{'py': 'agent_id',
+              'wire': 'agent_id',
+              'loc': 'query',
+              'req': False,
+              'type': 'string',
+              'item': None,
+              'enum': None,
+              'csv': False,
+              'desc': 'ID of an agent'},
+             {'py': 'device_id',
+              'wire': 'device_id',
+              'loc': 'query',
+              'req': False,
+              'type': 'string',
+              'item': None,
+              'enum': None,
+              'csv': False,
+              'desc': 'Only replications of agents that back up to this '
+                      'device'},
+             {'py': 'snapshot_id',
+              'wire': 'snapshot_id',
+              'loc': 'query',
+              'req': False,
+              'type': 'string',
+              'item': None,
+              'enum': None,
+              'csv': False,
+              'desc': 'ID of a snapshot'},
+             {'py': 'status',
+              'wire': 'status',
+              'loc': 'query',
+              'req': False,
+              'type': 'string',
+              'item': None,
+              'enum': ['created',
+                       'started',
+                       'waiting',
+                       'proceeding',
+                       'transferring',
+                       'finalizing',
+                       'succeeded',
+                       'failed',
+                       'canceled'],
+              'csv': False,
+              'desc': 'Only replications with this status'},
+             {'py': 'started_after',
+              'wire': 'started_after',
+              'loc': 'query',
+              'req': False,
+              'type': 'string',
+              'item': None,
+              'enum': None,
+              'csv': False,
+              'desc': 'Only replications started after this time (RFC3339 '
+                      'format)'},
+             {'py': 'started_before',
+              'wire': 'started_before',
+              'loc': 'query',
+              'req': False,
+              'type': 'string',
+              'item': None,
+              'enum': None,
+              'csv': False,
+              'desc': 'Only replications started at or before this time '
+                      '(RFC3339 format)'},
+             {'py': 'offset',
+              'wire': 'offset',
+              'loc': 'query',
+              'req': False,
+              'type': 'integer',
+              'item': None,
+              'enum': None,
+              'csv': False,
+              'desc': 'Starting index for pagination'},
+             {'py': 'limit',
+              'wire': 'limit',
+              'loc': 'query',
+              'req': False,
+              'type': 'integer',
+              'item': None,
+              'enum': None,
+              'csv': False,
+              'desc': 'Number of items to return for pagination'},
+             {'py': 'sort_by',
+              'wire': 'sort_by',
+              'loc': 'query',
+              'req': False,
+              'type': 'string',
+              'item': None,
+              'enum': ['id', 'start_time'],
+              'csv': False,
+              'desc': 'Sort by a specific field'},
+             {'py': 'sort_asc',
+              'wire': 'sort_asc',
+              'loc': 'query',
+              'req': False,
+              'type': 'boolean',
+              'item': None,
+              'enum': None,
+              'csv': False,
+              'desc': 'Sort in ascending order'}],
+  'body': None,
+  'oid': 'Replications'},
+ {'name': 'slide_replication_by_id',
+  'method': 'GET',
+  'path': '/v1/replication/{replication_id}',
+  'cls': 'read',
+  'summary': 'Get replication. Required permission: `replicate:read`.',
+  'params': [{'py': 'replication_id',
+              'wire': 'replication_id',
+              'loc': 'path',
+              'req': True,
+              'type': 'string',
+              'item': None,
+              'enum': None,
+              'csv': False,
+              'desc': 'ID of a replication'}],
+  'body': None,
+  'oid': 'ReplicationByID'},
+ {'name': 'slide_summary',
+  'method': 'GET',
+  'path': '/v1/summary',
+  'cls': 'read',
+  'summary': 'Get summary. Returns the figures the Slide Console dashboard '
+             'shows, in one call: device and agent counts, snapshot and '
+             'verification counts, restores, unresolved alerts, storage used, '
+             'and daily backup and replication history. The figures cover the '
+             'clients and resources the API token can access. Required '
+             'permission: `dashboard:read`.',
+  'params': [],
+  'body': None,
+  'oid': 'Summary'},
+ {'name': 'slide_me',
+  'method': 'GET',
+  'path': '/v1/me',
+  'cls': 'restricted_read',
+  'summary': "Get the API token's identity and scope. Returns the user behind "
+             'a personal API token, the account the user belongs to, and the '
+             "user's client membership when present. Resource access depends "
+             "on the user's role and the permissions granted to the token. "
+             'Account-owned tokens cannot use this endpoint. Required '
+             'permission: `auth_user:read`.',
+  'params': [],
+  'body': None,
+  'oid': 'Me'},
+ {'name': 'slide_search',
+  'method': 'GET',
+  'path': '/v1/search',
+  'cls': 'restricted_read',
+  'summary': 'Search agents, devices and clients. Finds agents, devices and '
+             'clients by name, as the search box in the Slide Console does. '
+             'Use it to turn a name into an ID. - Agents match on display name '
+             '(or hostname, if no display name is set) and IP addresses. - '
+             'Devices match on display name (or hostname), hardware model, '
+             'serial number and IP addresses. - Clients match on name. '
+             'Matching is case-insensitive and on any part of the value. A '
+             'query shorter than 2 characters returns no results. Each type is '
+             'sorted by name and limited separately. Searching devices also '
+             'requires `device:read`, and searching clients also requires '
+             '`client:read`. Required permission: `agent:read`.',
+  'params': [{'py': 'q',
+              'wire': 'q',
+              'loc': 'query',
+              'req': True,
+              'type': 'string',
+              'item': None,
+              'enum': None,
+              'csv': False,
+              'desc': 'Text to search for'},
+             {'py': 'types',
+              'wire': 'types',
+              'loc': 'query',
+              'req': False,
+              'type': 'array',
+              'item': 'string',
+              'enum': None,
+              'csv': True,
+              'desc': 'Types to search, comma-separated. Searches every type '
+                      'when omitted.'},
+             {'py': 'limit',
+              'wire': 'limit',
+              'loc': 'query',
+              'req': False,
+              'type': 'integer',
+              'item': None,
+              'enum': None,
+              'csv': False,
+              'desc': 'Maximum number of results for each type'}],
+  'body': None,
+  'oid': 'Search'},
+ {'name': 'slide_billing_invoice_pdf',
+  'method': 'GET',
+  'path': '/v1/billing/invoice/{invoice_id}/pdf',
+  'cls': 'restricted_read',
+  'summary': 'Download an invoice PDF. Returns the invoice PDF. The document '
+             'is fetched from the billing provider at request time. Required '
+             'permission: `billing:read`.',
+  'params': [{'py': 'invoice_id',
+              'wire': 'invoice_id',
+              'loc': 'path',
+              'req': True,
+              'type': 'string',
+              'item': None,
+              'enum': None,
+              'csv': False,
+              'desc': 'ID of the invoice'}],
+  'body': None,
+  'oid': 'BillingInvoicePDF'},
+ {'name': 'slide_billing_credit_memo_pdf',
+  'method': 'GET',
+  'path': '/v1/billing/credit-memo/{credit_memo_id}/pdf',
+  'cls': 'restricted_read',
+  'summary': 'Download a credit memo PDF. Returns the credit memo PDF. The '
+             'document is fetched from the billing provider at request time. '
+             'Required permission: `billing:read`.',
+  'params': [{'py': 'credit_memo_id',
+              'wire': 'credit_memo_id',
+              'loc': 'path',
+              'req': True,
+              'type': 'string',
+              'item': None,
+              'enum': None,
+              'csv': False,
+              'desc': 'ID of the credit memo'}],
+  'body': None,
+  'oid': 'BillingCreditMemoPDF'},
+ {'name': 'slide_billing_quote_pdf',
+  'method': 'GET',
+  'path': '/v1/billing/quote/{quote_id}/pdf',
+  'cls': 'restricted_read',
+  'summary': 'Download a quote PDF. Returns the PDF of an open quote. The '
+             'document is fetched from the billing provider at request time. '
+             'Required permission: `billing:read`.',
+  'params': [{'py': 'quote_id',
+              'wire': 'quote_id',
+              'loc': 'path',
+              'req': True,
+              'type': 'string',
+              'item': None,
+              'enum': None,
+              'csv': False,
+              'desc': 'ID of the quote'}],
+  'body': None,
+  'oid': 'BillingQuotePDF'}]
