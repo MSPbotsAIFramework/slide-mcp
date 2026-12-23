@@ -258,3 +258,18 @@ def test_list_filters_from_spec_present():
     names = {p["py"] for p in BY["slide_backups"]["params"]}
     assert {"client_id", "status"} <= names
     assert "hostname" in {p["py"] for p in BY["slide_devices"]["params"]}
+
+
+@pytest.mark.asyncio
+async def test_shaped_page_has_no_stale_next_offset(monkeypatch):
+    rows = [{"id": str(i), "name": "n" * 1500} for i in range(50)]
+    _serve(monkeypatch, lambda r: httpx.Response(200, json={"data": rows, "pagination": {"total": 500, "next_offset": 50}}, request=r))
+    body = json.loads(await _call("slide_clients", limit=50, offset=100))
+    assert "next_offset" not in body.get("pagination", {})
+
+
+@pytest.mark.asyncio
+async def test_tool_without_offset_gets_no_offset_advice(monkeypatch):
+    rows = [{"id": str(i), "name": "n" * 1500} for i in range(25)]
+    _serve(monkeypatch, lambda r: httpx.Response(200, json={"data": rows, "pagination": {}}, request=r))
+    assert "offset=" not in await _call("slide_search", q="a")

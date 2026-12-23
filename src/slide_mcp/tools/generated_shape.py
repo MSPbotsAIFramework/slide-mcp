@@ -8,6 +8,8 @@ from . import generated as G
 def shape(op: dict, kw: dict, data: Any) -> str | None:
     if not (isinstance(data, dict) and isinstance(data.get("data"), list)) or op["method"] != "GET":
         return None
+    if not {"offset", "limit"} <= {p["py"] for p in op["params"]}:
+        return None  # no way to ask for the next page: the normal cut note applies
     rows = data["data"]
     text = G.render(data, frozenset(p["py"] for p in op["params"]), strict=op["cls"] != "read" or not G.DROP_STRICT_ONLY)
     if not text.startswith('{"truncated"') or len(rows) < 2:
@@ -20,6 +22,11 @@ def shape(op: dict, kw: dict, data: Any) -> str | None:
         out = G.render(part, frozenset(p["py"] for p in op["params"]), strict=True)
         if not out.startswith('{"truncated"') and len(out) <= G.MAX_CHARS:
             body = json.loads(out)
+            body.pop("links", None)
+            pg = body.get("pagination")
+            if isinstance(pg, dict):
+                pg.pop("next_offset", None)
+                pg.pop("next", None)
             body["_truncated"] = (f"Only the first {k} of {len(rows)} rows of this page fit. "
                                   f"Continue with offset={start + k} (use limit={k} or less).")
             return json.dumps(body, ensure_ascii=False, separators=(",", ":"))
